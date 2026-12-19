@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Captain Studio · Éditeur live pour MIDI Captain STD</title>
+<meta name="description" content="Captain Studio : l’éditeur gratuit pour Windows qui programme les switches, les LED et l’écran du pédalier MIDI Captain STD, en direct. Live editor for the MIDI Captain STD foot controller.">
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/logo-256.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Captain Studio">
+<meta property="og:description" content="L’éditeur live pour ton pédalier MIDI Captain STD. Gratuit, Windows 10 / 11.">
+<meta property="og:url" content="https://beavertone.github.io/captain-studio/">
+<meta property="og:image" content="https://beavertone.github.io/captain-studio/img/pedal-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/site.css">
+<script>
+  // Language before first paint: saved choice, else the browser's.
+  (function () { try { var l = localStorage.getItem('cs-lang'); if (!l) l = /^fr\b/i.test(navigator.language || '') ? 'fr' : 'en'; document.documentElement.lang = l; } catch (e) {} })();
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pedal" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="7" cy="12" r="2"/><circle cx="17" cy="12" r="2"/><path d="M11 10.5h2v3h-2z"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v6.5c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5V5.5"/><path d="M4.5 12v6.5c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5V12"/></symbol>
+    <symbol id="i-shelf" viewBox="0 0 24 24"><rect x="4" y="3.5" width="4" height="17" rx="1"/><rect x="9.5" y="3.5" width="4" height="17" rx="1"/><path d="M15.2 5.2l3.8-1 3.9 15.4-3.8 1z"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2.5 12h4l2.5-6 4 12 2.5-6h6"/></symbol>
+    <symbol id="i-learn" viewBox="0 0 24 24"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4V11"/><path d="M21.5 9v5"/></symbol>
+    <symbol id="i-flash" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/><path d="M12.8 8.5l-2.6 3.7h3.6l-2.6 3.3"/></symbol>
+    <symbol id="i-midi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="7.5" cy="12" r="1"/><circle cx="16.5" cy="12" r="1"/><circle cx="9" cy="8" r="1"/><circle cx="15" cy="8" r="1"/><circle cx="12" cy="6.5" r="1"/><path d="M10 18h4"/></symbol>
+    <symbol id="i-led" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3a9 9 0 017.8 4.5M19.8 16.5A9 9 0 0112 21M4.2 16.5A9 9 0 014.2 7.5"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15l4.5-4 3.5 3 3-2.5L20 15"/><circle cx="15.5" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><rect x="3" y="15" width="18" height="6" rx="1.5"/><rect x="5" y="3" width="6" height="5" rx="1"/><rect x="13" y="3" width="6" height="5" rx="1"/><path d="M8 8v3.5c0 1 .8 1.5 1.5 1.5H12v2M16 8v3.5c0 1-.8 1.5-1.5 1.5H12"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3.5V15M7 10l5 5 5-5"/><path d="M4 16.5v1.5a2.5 2.5 0 002.5 2.5h11A2.5 2.5 0 0020 18v-1.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5-7.5-9.5V6z"/><path d="M12 8v4.5M12 16v.01"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo-256.png" alt="" width="32" height="32"><b>Captain Studio</b></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#fonctions"><span data-l="fr">Fonctions</span><span data-l="en">Features</span></a>
+      <a href="#firmware"><span data-l="fr">Firmware</span><span data-l="en">Firmware</span></a>
+      <a href="#demarrer"><span data-l="fr">Démarrer</span><span data-l="en">Get started</span></a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn primary small" href="#telecharger"><svg class="ic"><use href="#i-down"/></svg><span data-l="fr">Télécharger</span><span data-l="en">Download</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================================================ hero -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-head">
+        <div>
+          <p class="kicker">MIDI Captain STD · Windows 10 / 11</p>
+          <h1>
+            <span data-l="fr">Programme ta pédale.<br><em>Vois-la s’allumer.</em></span>
+            <span data-l="en">Program your pedal.<br><em>Watch it light up.</em></span>
+          </h1>
+          <p class="lead">
+            <span data-l="fr">Captain Studio est l’éditeur live du pédalier MIDI Captain STD. Switches, LED, écran et commandes MIDI se règlent sur une image de ta pédale, et le résultat apparaît sous ton pied, en temps réel.</span>
+            <span data-l="en">Captain Studio is a live editor for the MIDI Captain STD foot controller. Set up switches, LEDs, the screen and MIDI commands on a picture of your pedal, and see the result under your foot, in real time.</span>
+          </p>
+        </div>
+        <div class="hero-cta">
+          <div class="row">
+            <a class="btn primary big" href="#telecharger" data-dl-link><svg class="ic"><use href="#i-down"/></svg><span data-l="fr">Télécharger gratuitement</span><span data-l="en">Free download</span></a>
+            <a class="btn big" href="#fonctions"><span data-l="fr">Faire le tour</span><span data-l="en">Take the tour</span></a>
+          </div>
+          <small><span data-l="fr">Gratuit · rien à installer · 8 langues</span><span data-l="en">Free · nothing to install · 8 languages</span></small>
+        </div>
+      </div>
+
+      <div class="stage">
+        <img src="img/pedal.webp" width="2000" height="652" fetchpriority="high"
+             data-alt-fr="Rendu du pédalier MIDI Captain STD dans Captain Studio, LED allumées et écran personnalisé"
+             data-alt-en="The MIDI Captain STD as drawn in Captain Studio, LEDs lit and custom screen"
+             alt="Rendu du pédalier MIDI Captain STD dans Captain Studio, LED allumées et écran personnalisé">
+      </div>
+    </div>
+    <div class="wrap hero-foot">
+      <div class="statusbar" aria-live="polite">
+        <span><i class="dot"></i><span data-l="fr">Dernière version</span><span data-l="en">Latest version</span> <b data-rel="version">1.1.0</b></span>
+        <span data-rel-show hidden><span data-l="fr">Publiée le</span><span data-l="en">Released</span> <b data-rel="date"></b></span>
+        <span>Firmware Studio mode <b data-rel="fw">0.9.4</b></span>
+        <span class="grow"></span>
+        <span>Windows 10 / 11 · 64 bits</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ figures + tour -->
+  <section id="fonctions">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span data-l="fr">Fonctions</span><span data-l="en">Features</span></p>
+        <h2>
+          <span data-l="fr">Toute ta pédale, <em>sur un seul écran.</em></span>
+          <span data-l="en">Your whole pedal, <em>on one screen.</em></span>
+        </h2>
+        <p>
+          <span data-l="fr">Fini les fichiers texte à éditer à la main. Chaque réglage du pédalier a sa place dans l’app, avec un aperçu fidèle de ce que tu verras sur scène.</span>
+          <span data-l="en">No more hand-editing text files. Every setting of the pedal has its place in the app, with a faithful preview of what you will see on stage.</span>
+        </p>
+      </div>
+
+      <div class="figures">
+        <div><b>361</b><span data-l="fr">appareils MIDI intégrés, de 41 marques</span><span data-l="en">built-in MIDI devices from 41 brands</span></div>
+        <div><b>10</b><span data-l="fr">états par switch, chacun avec ses couleurs et commandes</span><span data-l="en">states per switch, each with its own colours and commands</span></div>
+        <div><b>11</b><span data-l="fr">types de commandes : CC, PC, notes, SysEx, transport…</span><span data-l="en">command types: CC, PC, notes, SysEx, transport…</span></div>
+        <div><b>8</b><span data-l="fr">langues d’interface, formation MIDI comprise</span><span data-l="en">interface languages, MIDI course included</span></div>
+      </div>
+
+      <div class="tour" data-tour>
+        <div class="rail" role="tablist" aria-label="Espaces de travail">
+          <button role="tab" id="t-edit" aria-controls="p-edit" aria-selected="true"><svg class="ic"><use href="#i-pedal"/></svg><span data-l="fr">Éditeur</span><span data-l="en">Editor</span></button>
+          <button role="tab" id="t-led" aria-controls="p-led" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-led"/></svg><span data-l="fr">Switches et LED</span><span data-l="en">Switches &amp; LEDs</span></button>
+          <button role="tab" id="t-screen" aria-controls="p-screen" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-screen"/></svg><span data-l="fr">Écran</span><span data-l="en">Screen</span></button>
+          <button role="tab" id="t-db" aria-controls="p-db" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-library"/></svg>Base MIDI<span class="sr" data-l="en"> (device database)</span></button>
+          <button role="tab" id="t-sim" aria-controls="p-sim" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-pulse"/></svg><span data-l="fr">Simulation et moniteur</span><span data-l="en">Simulation &amp; monitor</span></button>
+          <button role="tab" id="t-map" aria-controls="p-map" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-map"/></svg>MAP</button>
+          <button role="tab" id="t-lib" aria-controls="p-lib" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-shelf"/></svg><span data-l="fr">Bibliothèque</span><span data-l="en">Library</span></button>
+          <button role="tab" id="t-learn" aria-controls="p-learn" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-learn"/></svg><span data-l="fr">Apprendre le MIDI</span><span data-l="en">Learn MIDI</span></button>
+        </div>
+
+        <!-- Éditeur -->
+        <div class="panel" role="tabpanel" id="p-edit" aria-labelledby="t-edit">
+          <figure><img data-shot="ed_main" src="img/fr/ed_main.webp" width="1600" height="1000" data-alt-fr="L’éditeur de Captain Studio : liste des pages, pédale et inspecteur du switch" data-alt-en="The Captain Studio editor: page list, pedal and switch inspector" alt=""></figure>
+          <div class="txt">
+            <div>
+              <h3><span data-l="fr">Clique un switch, programme-le.</span><span data-l="en">Click a switch, program it.</span></h3>
+              <p><span data-l="fr">La pédale est dessinée telle qu’elle s’allumera. Tout ce que fait un switch s’ouvre juste en dessous.</span><span data-l="en">The pedal is drawn exactly as it will light up. Everything a switch does opens right below it.</span></p>
+            </div>
+            <ul>
+              <li><span data-l="fr"><b>Toutes tes pages</b> dans une liste : ajoute, duplique, réordonne.</span><span data-l="en"><b>All your pages</b> in one list: add, duplicate, reorder.</span></li>
+              <li><span data-l="fr"><b>Raccourcis clavier</b> 1-4, A-D, page précédente et suivante.</span><span data-l="en"><b>Keyboard shortcuts</b> 1-4, A-D, previous and next page.</span></li>
+              <li><span data-l="fr"><b>Annuler / rétablir</b> sur chaque modification.</span><span data-l="en"><b>Undo / redo</b> on every change.</span></li>
+              <li><span data-l="fr"><b>Barre d’état</b> : connexion MIDI, lecteur USB, mode Live et firmware.</span><span data-l="en"><b>Status bar</b>: MIDI connection, USB drive, Live mode and firmware.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Switches & LED -->
+        <div class="panel" role="tabpanel" id="p-led" aria-labelledby="t-led" hidden>
+          <figure><img data-shot="insp" src="img/fr/insp.webp" width="1600" height="1383" loading="lazy" data-alt-fr="Inspecteur de switch : états, commandes par type d’appui et LED" data-alt-en="Switch inspector: states, commands per press type and LEDs" alt=""></figure>
+          <div class="txt">
+            <div>
+              <h3><span data-l="fr">Un switch, toutes les possibilités.</span><span data-l="en">One switch, every option.</span></h3>
+              <p><span data-l="fr">Rangé par états, par types d’appui et par couleurs, sans jamais toucher un fichier.</span><span data-l="en">Organised by states, press types and colours, without ever touching a file.</span></p>
+            </div>
+            <ul>
+              <li><span data-l="fr"><b>Jusqu’à 10 états</b> : chaque appui passe au suivant (Scene 1 → 2 → 3…).</span><span data-l="en"><b>Up to 10 states</b>: each press moves to the next one (Scene 1 → 2 → 3…).</span></li>
+              <li><span data-l="fr"><b>4 types d’appui</b> : appui, appui long, relâché, relâché après un appui long.</span><span data-l="en"><b>4 press types</b>: press, long press, release, release after a long press.</span></li>
+              <li><span data-l="fr"><b>LED sur mesure</b> : 3 LED par switch, 16 millions de couleurs, intensité 1 à 100 %.</span><span data-l="en"><b>Custom LEDs</b>: 3 LEDs per switch, 16 million colours, 1 to 100 % brightness.</span></li>
+              <li><span data-l="fr"><b>Modes</b> Normal, Bascule, Tap tempo et Sélection (groupe radio).</span><span data-l="en"><b>Modes</b> Normal, Toggle, Tap tempo and Select (radio group).</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Écran -->
+        <div class="panel" role="tabpanel" id="p-screen" aria-labelledby="t-screen" hidden>
+          <figure><img data-shot="custom_card" src="img/fr/custom_card.webp" width="1600" height="851" loading="lazy" data-alt-fr="Éditeur d’écran avec une image et des textes placés au pixel près" data-alt-en="Screen editor with a picture and pixel-placed texts" alt=""></figure>
+          <div class="txt">
+            <div>
+              <h3><span data-l="fr">L’écran 240 × 240, à ta façon.</span><span data-l="en">The 240 × 240 screen, your way.</span></h3>
+              <p><span data-l="fr">Pars d’un modèle ou d’une image, puis place chaque texte où tu veux. La pédale affiche exactement l’aperçu.</span><span data-l="en">Start from a template or a picture, then put each text where you want. The pedal shows exactly the preview.</span></p>
+            </div>
+            <ul>
+              <li><span data-l="fr"><b>5 modèles prêts</b> et jusqu’à 12 blocs de couleur qui suivent l’état des switches.</span><span data-l="en"><b>5 ready templates</b> and up to 12 colour blocks that follow the switch states.</span></li>
+              <li><span data-l="fr"><b>Tes images</b> : recadrage, luminosité, contraste ; noir et blanc, 16 gris ou 256 couleurs.</span><span data-l="en"><b>Your pictures</b>: crop, brightness, contrast; black and white, 16 greys or 256 colours.</span></li>
+              <li><span data-l="fr"><b>Textes au pixel près</b> : taille, couleur, alignement, bandeau de fond.</span><span data-l="en"><b>Pixel-exact texts</b>: size, colour, alignment, background strip.</span></li>
+              <li><span data-l="fr">Nécessite <b>Studio mode</b> ; le firmware officiel ignore ces réglages.</span><span data-l="en">Needs <b>Studio mode</b>; the official firmware ignores these settings.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Base MIDI -->
+        <div class="panel" role="tabpanel" id="p-db" aria-labelledby="t-db" hidden>
+          <figure><img data-shot="db" src="img/fr/db.webp" width="1600" height="1101" loading="lazy" data-alt-fr="Base MIDI : la fiche d’un appareil, paramètre par paramètre" data-alt-en="MIDI database: one device, parameter by parameter" alt=""></figure>
+          <div class="txt">
+            <div>
+              <h3><span data-l="fr">Fini les manuels.</span><span data-l="en">No more manuals.</span></h3>
+              <p><span data-l="fr">Choisis ton appareil, cherche « reverb decay », clique la valeur : canal, numéro de CC et valeur sont remplis tout seuls.</span><span data-l="en">Pick your device, search “reverb decay”, click the value: channel, CC number and value are filled in for you.</span></p>
+            </div>
+            <ul>
+              <li><span data-l="fr"><b>361 appareils</b> disponibles dès l’installation : BOSS, Strymon, Line 6, Kemper, Fractal, Eventide…</span><span data-l="en"><b>361 devices</b> ready out of the box: BOSS, Strymon, Line 6, Kemper, Fractal, Eventide…</span></li>
+              <li><span data-l="fr"><b>≈ 30 000 paramètres</b> avec la base MIDI Guide, utilisable hors ligne.</span><span data-l="en"><b>≈ 30,000 parameters</b> with the MIDI Guide database, usable offline.</span></li>
+              <li><span data-l="fr"><b>Mes appareils</b> : tes favoris, avec leur canal MIDI.</span><span data-l="en"><b>My devices</b>: your favourites, with their MIDI channel.</span></li>
+              <li><span data-l="fr"><b>Tes propres fichiers CSV</b> pour les appareils manquants.</span><span data-l="en"><b>Your own CSV files</b> for missing devices.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Simulation & moniteur -->
+        <div class="panel" role="tabpanel" id="p-sim" aria-labelledby="t-sim" hidden>
+          <figure><img data-shot="sim" src="img/fr/sim.webp" width="1600" height="903" loading="lazy" data-alt-fr="Mode simulation : chaque appui affiché avec le message MIDI envoyé" data-alt-en="Simulation mode: each press shown with the MIDI message it sends" alt=""></figure>
+          <div class="txt">
+            <div>
+              <h3><span data-l="fr">Teste avant la scène.</span><span data-l="en">Test before the gig.</span></h3>
+              <p><span data-l="fr">Joue tes pages à la souris, sans pédale, puis vérifie en direct ce qui passe sur le câble.</span><span data-l="en">Play your pages with the mouse, no pedal needed, then check live what goes down the cable.</span></p>
+            </div>
+            <ul>
+              <li><span data-l="fr"><b>Simulation</b> : LED et écran réagissent comme sur la vraie pédale. Rien n’est envoyé.</span><span data-l="en"><b>Simulation</b>: LEDs and screen react like the real pedal. Nothing is sent.</span></li>
+              <li><span data-l="fr"><b>Live</b> : avec Studio mode, chaque modification s’applique aussitôt sur la pédale.</span><span data-l="en"><b>Live</b>: with Studio mode, every change shows up on the pedal at once.</span></li>
+              <li><span data-l="fr"><b>Moniteur MIDI</b> : la source de chaque message (switch, encodeur, EXP, MIDI IN, USB) et sa destination.</span><span data-l="en"><b>MIDI monitor</b>: the source of every message (switch, encoder, EXP, MIDI IN, USB) and where it goes.</span></li>
+              <li><span data-l="fr"><b>Filtres</b> PC, CC, notes, SysEx, Clock, et les octets bruts au survol.</span><span data-l="en"><b>Filters</b> for PC, CC, notes, SysEx, Clock, and raw bytes on hover.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- MAP -->
+        <div class="panel" role="tabpanel" id="p-map" aria-labelledby="t-map" hidden>
+          <figure><img data-shot="map" src="img/fr/map.webp" width="1600" height="1449" loading="lazy" data-alt-fr="MAP : les appareils reliés à la pédale, avec ce que chaque switch leur envoie" data-alt-en="MAP: the devices wired to the pedal, with what each switch sends them" alt=""></figure>
+          <div class="txt">
+            <div>
+              <h3><span data-l="fr">Vois ce que tu pilotes.</span><span data-l="en">See what you control.</span></h3>
+              <p><span data-l="fr">Chaque page a sa MAP : un module par canal MIDI, relié à la pédale par un câble.</span><span data-l="en">Each page has its own MAP: one module per MIDI channel, wired to the pedal.</span></p>
+            </div>
+            <ul>
+              <li><span data-l="fr"><b>Nom, image</b> ou appareil de la base MIDI pour chaque module.</span><span data-l="en"><b>Name, picture</b> or MIDI database device for each module.</span></li>
+              <li><span data-l="fr"><b>Change le canal</b> d’un module : toutes les commandes de la page suivent.</span><span data-l="en"><b>Change a module’s channel</b>: every command on the page follows.</span></li>
+              <li><span data-l="fr"><b>Une MAP par rig</b> : le canal 1 peut être un appareil différent sur chaque page.</span><span data-l="en"><b>One MAP per rig</b>: channel 1 can be a different device on each page.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bibliothèque -->
+        <div class="panel" role="tabpanel" id="p-lib" aria-labelledby="t-lib" hidden>
+          <figure><img data-shot="library" src="img/fr/library.webp" width="1600" height="1101" loading="lazy" data-alt-fr="Bibliothèque de pages, dont des pages prêtes pour Valeton GP-200" data-alt-en="Page library, including ready pages for the Valeton GP-200" alt=""></figure>
+          <div class="txt">
+            <div>
+              <h3><span data-l="fr">Tes pages, gardées au chaud.</span><span data-l="en">Your pages, kept safe.</span></h3>
+              <p><span data-l="fr">Range tes pages dans l’app et remets-les sur la pédale en un clic, quand tu veux.</span><span data-l="en">Keep your pages in the app and put them back on the pedal in one click, whenever you like.</span></p>
+            </div>
+            <ul>
+              <li><span data-l="fr"><b>Recherche</b> par nom, appareil ou note.</span><span data-l="en"><b>Search</b> by name, device or note.</span></li>
+              <li><span data-l="fr"><b>Pages prêtes</b> fournies avec l’app (Valeton GP-200 et GP-200LT).</span><span data-l="en"><b>Ready pages</b> shipped with the app (Valeton GP-200 and GP-200LT).</span></li>
+              <li><span data-l="fr"><b>Conservée</b> d’une mise à jour à l’autre.</span><span data-l="en"><b>Kept</b> from one update to the next.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Apprendre -->
+        <div class="panel" role="tabpanel" id="p-learn" aria-labelledby="t-learn" hidden>
+          <figure><img data-shot="training" src="img/fr/training.webp" width="1600" height="1101" loading="lazy" data-alt-fr="Formation MIDI intégrée, avec schémas et quiz" data-alt-en="Built-in MIDI course, with diagrams and a quiz" alt=""></figure>
+          <div class="txt">
+            <div>
+              <h3><span data-l="fr">Le MIDI, expliqué simplement.</span><span data-l="en">MIDI, explained simply.</span></h3>
+              <p><span data-l="fr">Débutant ou pas, tout pour comprendre ce que ta pédale envoie, directement dans l’app.</span><span data-l="en">Beginner or not, everything you need to understand what your pedal sends, right in the app.</span></p>
+            </div>
+            <ul>
+              <li><span data-l="fr"><b>Formation en 14 chapitres</b> : PC, CC, notes, SysEx, connexions, canaux, dépannage, quiz final.</span><span data-l="en"><b>14-chapter course</b>: PC, CC, notes, SysEx, connections, channels, troubleshooting, final quiz.</span></li>
+              <li><span data-l="fr"><b>Dictionnaire MIDI</b> : chaque commande, connexion et prise, avec un exemple.</span><span data-l="en"><b>MIDI dictionary</b>: every command, connection and jack, with an example.</span></li>
+              <li><span data-l="fr"><b>8 langues</b> : français, anglais, allemand, espagnol, italien, portugais, japonais, chinois.</span><span data-l="en"><b>8 languages</b>: English, French, German, Spanish, Italian, Portuguese, Japanese, Chinese.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ firmware: two modes -->
+  <section id="firmware" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Firmware</p>
+        <h2>
+          <span data-l="fr">Deux façons d’éditer. <em>Toujours réversible.</em></span>
+          <span data-l="en">Two ways to edit. <em>Always reversible.</em></span>
+        </h2>
+        <p>
+          <span data-l="fr">Garde le firmware d’origine de ta pédale, ou installe Studio mode pour tout débloquer. Tu peux revenir en arrière quand tu veux, en gardant tes pages.</span>
+          <span data-l="en">Keep your pedal’s original firmware, or install Studio mode to unlock everything. You can go back whenever you like and keep your pages.</span>
+        </p>
+      </div>
+      <div class="modes">
+        <div class="mode">
+          <span class="tag"><span data-l="fr">Firmware d’origine</span><span data-l="en">Original firmware</span></span>
+          <h3><span data-l="fr">Par le lecteur USB</span><span data-l="en">Through the USB drive</span></h3>
+          <p><span data-l="fr">Captain Studio lit et écrit les pages sur le lecteur de la pédale, en sécurité.</span><span data-l="en">Captain Studio reads and writes the pages on the pedal’s drive, safely.</span></p>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Switches, LED, commandes et pages</span><span data-l="en">Switches, LEDs, commands and pages</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Sauvegarde ZIP complète avant la première écriture</span><span data-l="en">Full ZIP backup before the first write</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Chaque fichier écrit est relu et vérifié</span><span data-l="en">Every written file is read back and checked</span></li>
+            <li class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Pas d’édition live ni d’écran personnalisé</span><span data-l="en">No live editing or custom screen</span></li>
+          </ul>
+        </div>
+        <div class="mode studio">
+          <span class="tag">Studio mode</span>
+          <h3><span data-l="fr">En direct, par USB MIDI</span><span data-l="en">Live, over USB MIDI</span></h3>
+          <p><span data-l="fr">Le firmware optionnel de Captain Studio, installé depuis l’app en quelques clics, avec tes pages.</span><span data-l="en">Captain Studio’s optional firmware, installed from the app in a few clicks, with your pages.</span></p>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Édition live : la pédale suit chaque clic</span><span data-l="en">Live editing: the pedal follows every click</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Écran personnalisé, images et blocs de couleur</span><span data-l="en">Custom screen, pictures and colour blocks</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Moniteur MIDI complet</span><span data-l="en">Full MIDI monitor</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Transferts vérifiés (taille + CRC32)</span><span data-l="en">Checked transfers (size + CRC32)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ get started + download -->
+  <section id="demarrer">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span data-l="fr">Démarrer</span><span data-l="en">Get started</span></p>
+        <h2>
+          <span data-l="fr">Prêt à prendre la barre ? <em>4 étapes.</em></span>
+          <span data-l="en">Ready to take the helm? <em>4 steps.</em></span>
+        </h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3><span data-l="fr">Télécharge</span><span data-l="en">Download</span></h3><p><span data-l="fr">Décompresse le .zip et lance <b>Captain Studio.exe</b>. Rien à installer.</span><span data-l="en">Unzip it and run <b>Captain Studio.exe</b>. Nothing to install.</span></p></div>
+        <div class="step"><h3><span data-l="fr">Branche</span><span data-l="en">Plug in</span></h3><p><span data-l="fr">Relie ta MIDI Captain STD en USB. L’app la trouve toute seule.</span><span data-l="en">Connect your MIDI Captain STD over USB. The app finds it by itself.</span></p></div>
+        <div class="step"><h3><span data-l="fr">Sauvegarde</span><span data-l="en">Back up</span></h3><p><span data-l="fr">Fichier → « Sauvegarde complète du lecteur », avant toute modification.</span><span data-l="en">File → “Full drive backup”, before any change.</span></p></div>
+        <div class="step"><h3><span data-l="fr">Édite</span><span data-l="en">Edit</span></h3><p><span data-l="fr">Avec le firmware d’origine par le lecteur USB, ou en live avec Studio mode.</span><span data-l="en">With the original firmware through the USB drive, or live with Studio mode.</span></p></div>
+      </div>
+
+      <div class="dl" id="telecharger">
+        <div class="dl-main">
+          <p class="kicker" style="margin:0"><span data-l="fr">Téléchargement</span><span data-l="en">Download</span></p>
+          <h2 style="font-size:32px">Captain Studio <span data-rel="version">1.1.0</span></h2>
+          <p class="ver"><span data-l="fr">Windows 10 / 11, 64 bits</span><span data-l="en">Windows 10 / 11, 64-bit</span><span data-rel-show hidden> · <b data-rel="size"></b></span></p>
+          <a class="btn primary big" href="https://github.com/BeaverTone/captain-studio/releases/latest" data-dl-app><svg class="ic"><use href="#i-down"/></svg><span data-l="fr">Télécharger Captain Studio</span><span data-l="en">Download Captain Studio</span></a>
+          <small><span data-l="fr">Gratuit. Hébergé sur GitHub ; aucun compte n’est nécessaire.</span><span data-l="en">Free. Hosted on GitHub; no account needed.</span></small>
+        </div>
+        <div>
+          <table class="files">
+            <thead><tr><th><span data-l="fr">Fichier</span><span data-l="en">File</span></th><th><span data-l="fr">Contenu</span><span data-l="en">Contents</span></th><th class="sr">Taille</th></tr></thead>
+            <tbody data-assets>
+              <tr><td><a href="https://github.com/BeaverTone/captain-studio/releases/latest">CaptainStudio-win64.zip</a></td><td><span data-l="fr">L’application, prête à lancer</span><span data-l="en">The app, ready to run</span></td><td class="size"></td></tr>
+              <tr><td><a href="https://github.com/BeaverTone/captain-studio/releases/latest">CaptainStudio-Firmware.zip</a></td><td><span data-l="fr">Le firmware Studio mode seul (déjà inclus dans l’app)</span><span data-l="en">Studio mode firmware only (already in the app)</span></td><td class="size"></td></tr>
+              <tr><td><a href="https://github.com/BeaverTone/captain-studio/releases/latest">SHA256SUMS.txt</a></td><td><span data-l="fr">Empreintes pour vérifier les fichiers</span><span data-l="en">Checksums to verify the files</span></td><td class="size"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="note">
+        <svg class="ic"><use href="#i-shield"/></svg>
+        <div>
+          <span data-l="fr">L’application n’est pas signée : au premier lancement, Windows SmartScreen peut afficher « Windows a protégé votre ordinateur ». Clique <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</span>
+          <span data-l="en">The app is not code-signed: on first launch, Windows SmartScreen may show “Windows protected your PC”. Click <b>More info</b>, then <b>Run anyway</b>.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FAQ -->
+  <section id="faq" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">FAQ</p>
+        <h2><span data-l="fr">Questions fréquentes</span><span data-l="en">Frequently asked questions</span></h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary><span data-l="fr">Quelle pédale est compatible ?</span><span data-l="en">Which pedal is supported?</span></summary>
+          <div class="a">
+            <p><span data-l="fr">Le <b>MIDI Captain STD</b> (10 switches), avec le firmware officiel 10S FW 5.x. Les autres modèles (Mini, Nano, Duo, One, Blue…) ne sont pas pris en charge : n’y installe pas Studio mode.</span><span data-l="en">The <b>MIDI Captain STD</b> (10 switches), with the official 10S FW 5.x firmware. Other models (Mini, Nano, Duo, One, Blue…) are not supported: do not install Studio mode on them.</span></p>
+          </div>
+        </details>
+        <details>
+          <summary><span data-l="fr">Dois-je installer Studio mode ?</span><span data-l="en">Do I have to install Studio mode?</span></summary>
+          <div class="a">
+            <p><span data-l="fr">Non. Avec le firmware d’origine, Captain Studio édite déjà la pédale par son lecteur USB. Studio mode ajoute l’édition live, l’écran personnalisé, les images et le moniteur MIDI complet.</span><span data-l="en">No. With the original firmware, Captain Studio already edits the pedal through its USB drive. Studio mode adds live editing, the custom screen, pictures and the full MIDI monitor.</span></p>
+          </div>
+        </details>
+        <details>
+          <summary><span data-l="fr">Puis-je revenir au firmware d’origine ?</span><span data-l="en">Can I go back to the original firmware?</span></summary>
+          <div class="a">
+            <p><span data-l="fr">Oui. Page <b>Firmware</b> de l’app → « Revenir au firmware d’origine ». Tes pages sont gardées. Le firmware officiel se télécharge sur le site de Paint Audio ; il n’est pas fourni ici.</span><span data-l="en">Yes. The app’s <b>Firmware</b> page → “Return to the original firmware”. Your pages are kept. Download the official firmware from Paint Audio’s website; it is not provided here.</span></p>
+          </div>
+        </details>
+        <details>
+          <summary><span data-l="fr">Windows bloque le lancement, est-ce normal ?</span><span data-l="en">Windows blocks the app. Is that normal?</span></summary>
+          <div class="a">
+            <p><span data-l="fr">Oui. L’application n’a pas de certificat de signature de code, alors SmartScreen avertit au premier lancement. Clique « Informations complémentaires », puis « Exécuter quand même ».</span><span data-l="en">Yes. The app has no code-signing certificate, so SmartScreen warns on first launch. Click “More info”, then “Run anyway”.</span></p>
+            <p><span data-l="fr">Pour vérifier ton fichier, compare son empreinte avec <span class="mono">SHA256SUMS.txt</span> : dans PowerShell, <span class="mono">Get-FileHash .\fichier.zip</span>.</span><span data-l="en">To check your file, compare its hash with <span class="mono">SHA256SUMS.txt</span>: in PowerShell, <span class="mono">Get-FileHash .\file.zip</span>.</span></p>
+          </div>
+        </details>
+        <details>
+          <summary><span data-l="fr">Et sur Mac ou Linux ?</span><span data-l="en">What about Mac or Linux?</span></summary>
+          <div class="a">
+            <p><span data-l="fr">Pour l’instant, Captain Studio est offert sur Windows 10 et 11 (64 bits) seulement.</span><span data-l="en">For now, Captain Studio is available on Windows 10 and 11 (64-bit) only.</span></p>
+          </div>
+        </details>
+        <details>
+          <summary><span data-l="fr">C’est vraiment gratuit ?</span><span data-l="en">Is it really free?</span></summary>
+          <div class="a">
+            <p><span data-l="fr">Oui, gratuit à télécharger et à utiliser. Le logiciel n’est pas open source (voir la licence). Si l’app te rend service, tu peux soutenir le projet sur Patreon.</span><span data-l="en">Yes, free to download and use. The software is not open source (see the licence). If the app helps you, you can support the project on Patreon.</span></p>
+          </div>
+        </details>
+        <details>
+          <summary><span data-l="fr">Où sont gardées mes pages ?</span><span data-l="en">Where are my pages stored?</span></summary>
+          <div class="a">
+            <p><span data-l="fr">Sur la pédale elle-même. La bibliothèque de l’app est dans <span class="mono">%APPDATA%\Captain Studio</span> et survit aux mises à jour. Rien n’est envoyé sur Internet.</span><span data-l="en">On the pedal itself. The app’s library lives in <span class="mono">%APPDATA%\Captain Studio</span> and survives updates. Nothing is sent over the internet.</span></p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ support -->
+  <section id="soutenir">
+    <div class="wrap">
+      <div class="support">
+        <img src="img/logo-256.png" alt="" width="72" height="72">
+        <div>
+          <h3><span data-l="fr">Soutiens le projet</span><span data-l="en">Support the project</span></h3>
+          <p><span data-l="fr">Captain Studio est développé de façon indépendante par BeaverTone. Ton soutien finance les prochaines versions.</span><span data-l="en">Captain Studio is developed independently by BeaverTone. Your support funds the next versions.</span></p>
+        </div>
+        <a class="btn" data-support hidden><svg class="ic"><use href="#i-heart"/></svg>Patreon</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><b><span data-l="fr">Projet indépendant.</span><span data-l="en">Independent project.</span></b>
+        <span data-l="fr">Captain Studio n’est ni produit, ni approuvé, ni soutenu par Paint Audio. « MIDI Captain » et « Paint Audio » sont des marques de leurs propriétaires respectifs, citées seulement pour indiquer le matériel compatible.</span>
+        <span data-l="en">Captain Studio is not made, endorsed or supported by Paint Audio. “MIDI Captain” and “Paint Audio” are trademarks of their respective owners, used only to say which hardware is supported.</span></p>
+      <p><b><span data-l="fr">À tes propres risques.</span><span data-l="en">At your own risk.</span></b>
+        <span data-l="fr">Logiciel et firmware fournis « tels quels », sans garantie. Installer un firmware non officiel peut rendre la pédale inutilisable et annuler la garantie du fabricant.</span>
+        <span data-l="en">Software and firmware are provided “as is”, without warranty. Installing unofficial firmware may make the pedal unusable and void the manufacturer’s warranty.</span></p>
+      <p>© 2026 BeaverTone</p>
+    </div>
+    <nav aria-label="Liens">
+      <a href="https://github.com/BeaverTone/captain-studio/releases"><span data-l="fr">Toutes les versions</span><span data-l="en">All releases</span></a>
+      <a href="https://github.com/BeaverTone/captain-studio/blob/main/LICENSE.md"><span data-l="fr">Licence</span><span data-l="en">Licence</span></a>
+      <a href="https://github.com/BeaverTone/captain-studio/blob/main/THIRD_PARTY_NOTICES.md"><span data-l="fr">Logiciels tiers</span><span data-l="en">Third-party notices</span></a>
+      <a href="https://github.com/BeaverTone/captain-studio">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>

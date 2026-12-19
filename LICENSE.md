@@ -1,6 +1,6 @@
 # Captain Studio — Licence d'utilisation / End-User License
 
-Copyright © 2026 anthonylavoie. Tous droits réservés / All rights reserved.
+Copyright © 2026 BeaverTone. Tous droits réservés / All rights reserved.
 
 ## Français
 
