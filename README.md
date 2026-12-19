@@ -58,12 +58,12 @@ Dans **[Releases](../../releases/latest)** :
 
 | Fichier | Contenu |
 |---|---|
-| `CaptainStudio-1.2.1-win64.zip` | L'application (Windows 10/11, 64 bits), le firmware Studio mode 0.9.8 et le manuel (PDF) |
-| `CaptainStudio-1.2.1-SHA256.zip` | Empreintes SHA-256 pour vérifier les téléchargements |
+| `CaptainStudio-1.2.2-win64.zip` | L'application (Windows 10/11, 64 bits), le firmware Studio mode 0.9.8 et le manuel (PDF) |
+| `CaptainStudio-1.2.2-SHA256.zip` | Empreintes SHA-256 pour vérifier les téléchargements |
 
 ### Installation
 
-1. Décompressez `CaptainStudio-1.2.1-win64.zip` où vous voulez (gardez **tout** le dossier).
+1. Décompressez `CaptainStudio-1.2.2-win64.zip` où vous voulez (gardez **tout** le dossier).
 2. Lancez `Captain Studio.exe`. L'application n'est pas signée : Windows SmartScreen peut afficher
    un avertissement (« Informations complémentaires » → « Exécuter quand même »).
 3. **Avant toute chose, faites une sauvegarde** de votre pédale (menu Fichier → « Sauvegarde complète du
@@ -120,12 +120,12 @@ From **[Releases](../../releases/latest)**:
 
 | File | Contents |
 |---|---|
-| `CaptainStudio-1.2.1-win64.zip` | The app (Windows 10/11, 64-bit), the Studio mode firmware 0.9.8 and the manual (PDF) |
-| `CaptainStudio-1.2.1-SHA256.zip` | SHA-256 checksums to verify the downloads |
+| `CaptainStudio-1.2.2-win64.zip` | The app (Windows 10/11, 64-bit), the Studio mode firmware 0.9.8 and the manual (PDF) |
+| `CaptainStudio-1.2.2-SHA256.zip` | SHA-256 checksums to verify the downloads |
 
 ### Install
 
-1. Unzip `CaptainStudio-1.2.1-win64.zip` anywhere (keep the **whole** folder).
+1. Unzip `CaptainStudio-1.2.2-win64.zip` anywhere (keep the **whole** folder).
 2. Run `Captain Studio.exe`. The app is not code-signed, so Windows SmartScreen may warn you
    ("More info" → "Run anyway").
 3. **First, back up your pedal** (File menu → full drive backup) and keep Paint Audio's official
