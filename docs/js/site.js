@@ -21,6 +21,7 @@
     $$('[data-alt-fr]').forEach((img) => { img.alt = img.dataset[lang === 'fr' ? 'altFr' : 'altEn']; });
     document.title = lang === 'fr' ? 'Captain Studio · Éditeur live pour MIDI Captain STD' : 'Captain Studio · Live editor for the MIDI Captain STD';
     renderRelease();
+    if (typeof renderDevices === 'function') renderDevices();
   }
   $$('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang, true)));
 
@@ -119,6 +120,78 @@
       try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), r: release })); } catch (e) { /* ignore */ }
       renderRelease();
     } catch (e) { /* offline: keep the Releases page links */ }
+  }
+
+  // ---- Device list (data/devices.json, made by tools/site_devices.mjs) ------
+  // devices: [brandIndex, model, sources]; sources 1 = built in, 2 = MIDI Guide, 3 = both.
+  const dev = { data: null, filter: 'all' };
+  const devSearch = document.querySelector('[data-dev-search]');
+  const devList = document.querySelector('[data-dev-list]');
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const tag = (src) => {
+    const i = document.createElement('i');
+    const lang = root.lang === 'fr' ? 'fr' : 'en';
+    if (src === 3) { i.className = 'tg both'; i.textContent = '2 versions'; }
+    else if (src === 1) { i.className = 'tg b'; i.textContent = lang === 'fr' ? 'Intégré' : 'Built-in'; }
+    else { i.className = 'tg g'; i.textContent = 'MIDI Guide'; }
+    return i;
+  };
+  function renderDevices() {
+    if (!devList) return;
+    const lang = root.lang === 'fr' ? 'fr' : 'en';
+    if (devSearch) devSearch.placeholder = lang === 'fr' ? 'Rechercher une marque ou un modèle (ex. « strymon », « quad cortex »)' : 'Search a brand or a model (e.g. “strymon”, “quad cortex”)';
+    if (!dev.data) return;
+    const { brands, devices } = dev.data;
+    const words = norm(devSearch ? devSearch.value : '').split(/\s+/).filter(Boolean);
+    const keep = (d) => (dev.filter === 'all' || (d[2] & +dev.filter)) && words.every((w) => norm(`${brands[d[0]]} ${d[1]}`).includes(w));
+    const groups = new Map();
+    for (const d of devices) if (keep(d)) (groups.get(d[0]) || groups.set(d[0], []).get(d[0])).push(d);
+    const frag = document.createDocumentFragment();
+    let n = 0;
+    for (const [b, list] of groups) {
+      const box = document.createElement('div');
+      box.className = 'dv-brand';
+      const h = document.createElement('h4');
+      const count = document.createElement('small');
+      count.textContent = String(list.length);
+      h.append(brands[b], count);
+      const ul = document.createElement('ul');
+      for (const d of list) {
+        const li = document.createElement('li');
+        li.append(d[1], tag(d[2]));
+        ul.append(li);
+      }
+      box.append(h, ul);
+      frag.append(box);
+      n += list.length;
+    }
+    if (!n) {
+      const p = document.createElement('p');
+      p.className = 'dv-empty';
+      p.textContent = lang === 'fr' ? 'Aucun appareil trouvé.' : 'No device found.';
+      frag.append(p);
+    }
+    devList.replaceChildren(frag);
+    const c = document.querySelector('[data-dev-count]');
+    if (c) c.textContent = lang === 'fr' ? `${n} appareil${n > 1 ? 's' : ''} · ${groups.size} marque${groups.size > 1 ? 's' : ''}` : `${n} device${n === 1 ? '' : 's'} · ${groups.size} brand${groups.size === 1 ? '' : 's'}`;
+  }
+  if (devList) {
+    let t = 0;
+    if (devSearch) devSearch.addEventListener('input', () => { clearTimeout(t); t = setTimeout(renderDevices, 120); });
+    $$('[data-dev-filter]').forEach((b) => b.addEventListener('click', () => {
+      dev.filter = b.dataset.devFilter;
+      $$('[data-dev-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      renderDevices();
+    }));
+    fetch('data/devices.json').then((r) => (r.ok ? r.json() : null)).then((data) => {
+      if (!data) return;
+      dev.data = data;
+      const builtin = data.devices.filter((d) => d[2] & 1);
+      $$('[data-dev="total"]').forEach((el) => { el.textContent = String(data.devices.length); });
+      $$('[data-dev="builtin"]').forEach((el) => { el.textContent = String(builtin.length); });
+      $$('[data-dev="builtinBrands"]').forEach((el) => { el.textContent = String(new Set(builtin.map((d) => d[0])).size); });
+      renderDevices();
+    }).catch(() => { /* offline: the static numbers stay */ });
   }
 
   setLang(root.lang === 'fr' ? 'fr' : 'en', false);   // English unless the visitor chose French

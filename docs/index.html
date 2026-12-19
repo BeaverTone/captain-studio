@@ -48,6 +48,7 @@
     <nav class="nav" aria-label="Sections">
       <a href="#fonctions"><span data-l="fr">Fonctions</span><span data-l="en">Features</span></a>
       <a href="#firmware"><span data-l="fr">Firmware</span><span data-l="en">Firmware</span></a>
+      <a href="#devices"><span data-l="fr">Appareils</span><span data-l="en">Devices</span></a>
       <a href="#demarrer"><span data-l="fr">Démarrer</span><span data-l="en">Get started</span></a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -122,7 +123,7 @@
       </div>
 
       <div class="figures">
-        <div><b>361</b><span data-l="fr">appareils MIDI intégrés, de 41 marques</span><span data-l="en">built-in MIDI devices from 41 brands</span></div>
+        <div><b data-dev="builtin">365</b><span data-l="fr">appareils MIDI intégrés, de <span data-dev="builtinBrands">42</span> marques (<a href="#devices">voir la liste</a>)</span><span data-l="en">built-in MIDI devices from <span data-dev="builtinBrands">42</span> brands (<a href="#devices">see the list</a>)</span></div>
         <div><b>10</b><span data-l="fr">états par switch, chacun avec ses couleurs et commandes</span><span data-l="en">states per switch, each with its own colours and commands</span></div>
         <div><b>11</b><span data-l="fr">types de commandes : CC, PC, notes, SysEx, transport…</span><span data-l="en">command types: CC, PC, notes, SysEx, transport…</span></div>
         <div><b>8</b><span data-l="fr">langues d’interface, formation MIDI comprise</span><span data-l="en">interface languages, MIDI course included</span></div>
@@ -317,8 +318,46 @@
     </div>
   </section>
 
+  <!-- ============================================================ devices -->
+  <section id="devices">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span data-l="fr">Base MIDI</span><span data-l="en">MIDI database</span></p>
+        <h2>
+          <span data-l="fr"><span data-dev="total">820</span> appareils, <em>prêts à piloter.</em></span>
+          <span data-l="en"><span data-dev="total">820</span> devices, <em>ready to control.</em></span>
+        </h2>
+        <p>
+          <span data-l="fr"><b data-dev="builtin">365</b> appareils sont intégrés à Captain Studio. Les autres viennent de <a href="https://midi.guide" target="_blank" rel="noopener">MIDI Guide</a> (Pencil Research), une base libre que l’app télécharge en un clic. Choisis l’appareil, puis le paramètre : l’app envoie le bon CC.</span>
+          <span data-l="en"><b data-dev="builtin">365</b> devices are built into Captain Studio. The others come from <a href="https://midi.guide" target="_blank" rel="noopener">MIDI Guide</a> (Pencil Research), a free database the app downloads in one click. Pick the device, then the parameter: the app sends the right CC.</span>
+        </p>
+      </div>
+      <div class="devdir">
+        <div class="dv-tools">
+          <input type="search" class="dv-search" data-dev-search autocomplete="off" spellcheck="false" aria-label="Search devices">
+          <div class="dv-filter" role="group" aria-label="Source">
+            <button type="button" data-dev-filter="all" aria-pressed="true"><span data-l="fr">Tous</span><span data-l="en">All</span></button>
+            <button type="button" data-dev-filter="1" aria-pressed="false"><span data-l="fr">Intégrés</span><span data-l="en">Built-in</span></button>
+            <button type="button" data-dev-filter="2" aria-pressed="false">MIDI Guide</button>
+          </div>
+          <span class="dv-count" data-dev-count aria-live="polite"></span>
+        </div>
+        <div class="dv-list" data-dev-list>
+          <p class="dv-empty"><span data-l="fr">Chargement de la liste…</span><span data-l="en">Loading the list…</span></p>
+        </div>
+        <p class="dv-legend">
+          <span><i class="tg b"><span data-l="fr">Intégré</span><span data-l="en">Built-in</span></i> <span data-l="fr">dans l’app, sans téléchargement</span><span data-l="en">in the app, no download</span></span>
+          <span><i class="tg g">MIDI Guide</i> <span data-l="fr">téléchargé depuis l’app</span><span data-l="en">downloaded from the app</span></span>
+          <span><i class="tg both">2 versions</i> <span data-l="fr">dans les 2 bases : tu choisis laquelle utiliser</span><span data-l="en">in both databases: you choose which one to use</span></span>
+          <span class="grow"></span>
+          <a href="https://github.com/pencilresearch/midi" target="_blank" rel="noopener"><span data-l="fr">Ton appareil manque ? Ajoute-le à MIDI Guide</span><span data-l="en">Device missing? Add it to MIDI Guide</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- ============================================================ get started + download -->
-  <section id="demarrer">
+  <section id="demarrer" class="band">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker"><span data-l="fr">Démarrer</span><span data-l="en">Get started</span></p>
@@ -363,7 +402,7 @@
   </section>
 
   <!-- ============================================================ FAQ -->
-  <section id="faq" class="band">
+  <section id="faq">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">FAQ</p>
@@ -418,7 +457,7 @@
   </section>
 
   <!-- ============================================================ support -->
-  <section id="soutenir">
+  <section id="soutenir" class="band">
     <div class="wrap">
       <div class="support">
         <img src="img/logo-256.png" alt="" width="72" height="72">
