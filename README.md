@@ -41,6 +41,10 @@
   formation MIDI intégrée (8 langues).
 - **Firmware Studio mode 0.9.8** : firmware CircuitPython qui permet l'édition en direct par USB
   MIDI. Il s'installe, et se désinstalle, depuis la page **Firmware** de l'application.
+  Il ne garde qu'un seul mode, le SuperMode (pages `supersetup/`) : **GeekMode, les modes Kemper
+  (KPP), le mode LPSW, le Time Engine et le sans-fil 2.4G du firmware d'origine sont retirés**.
+  Le lecteur USB (switch 1), toutes les commandes des switches et le contrôle MIDI externe
+  restent. Pour retrouver ces modes, revenez au firmware d'origine depuis la même page.
 
 ### Matériel
 
@@ -54,12 +58,12 @@ Dans **[Releases](../../releases/latest)** :
 
 | Fichier | Contenu |
 |---|---|
-| `CaptainStudio-1.2.0-win64.zip` | L'application (Windows 10/11, 64 bits), le firmware Studio mode 0.9.8 et le manuel (PDF) |
-| `CaptainStudio-1.2.0-SHA256.zip` | Empreintes SHA-256 pour vérifier les téléchargements |
+| `CaptainStudio-1.2.1-win64.zip` | L'application (Windows 10/11, 64 bits), le firmware Studio mode 0.9.8 et le manuel (PDF) |
+| `CaptainStudio-1.2.1-SHA256.zip` | Empreintes SHA-256 pour vérifier les téléchargements |
 
 ### Installation
 
-1. Décompressez `CaptainStudio-1.2.0-win64.zip` où vous voulez (gardez **tout** le dossier).
+1. Décompressez `CaptainStudio-1.2.1-win64.zip` où vous voulez (gardez **tout** le dossier).
 2. Lancez `Captain Studio.exe`. L'application n'est pas signée : Windows SmartScreen peut afficher
    un avertissement (« Informations complémentaires » → « Exécuter quand même »).
 3. **Avant toute chose, faites une sauvegarde** de votre pédale (menu Fichier → « Sauvegarde complète du
@@ -100,6 +104,10 @@ Vous pouvez ouvrir une *issue*, mais aucun support ni correctif n'est garanti.
   (8 languages).
 - **Studio mode firmware 0.9.8**: a CircuitPython firmware that enables live editing over USB
   MIDI. It is installed, and removed, from the app's **Firmware** page.
+  It keeps a single mode, SuperMode (`supersetup/` pages): **GeekMode, the Kemper (KPP) modes,
+  LPSW mode, the Time Engine and 2.4G wireless of the original firmware are removed**. The USB
+  drive (switch 1), every switch command and external MIDI control stay. To get those modes
+  back, return to the original firmware from the same page.
 
 ### Hardware
 
@@ -112,12 +120,12 @@ From **[Releases](../../releases/latest)**:
 
 | File | Contents |
 |---|---|
-| `CaptainStudio-1.2.0-win64.zip` | The app (Windows 10/11, 64-bit), the Studio mode firmware 0.9.8 and the manual (PDF) |
-| `CaptainStudio-1.2.0-SHA256.zip` | SHA-256 checksums to verify the downloads |
+| `CaptainStudio-1.2.1-win64.zip` | The app (Windows 10/11, 64-bit), the Studio mode firmware 0.9.8 and the manual (PDF) |
+| `CaptainStudio-1.2.1-SHA256.zip` | SHA-256 checksums to verify the downloads |
 
 ### Install
 
-1. Unzip `CaptainStudio-1.2.0-win64.zip` anywhere (keep the **whole** folder).
+1. Unzip `CaptainStudio-1.2.1-win64.zip` anywhere (keep the **whole** folder).
 2. Run `Captain Studio.exe`. The app is not code-signed, so Windows SmartScreen may warn you
    ("More info" → "Run anyway").
 3. **First, back up your pedal** (File menu → full drive backup) and keep Paint Audio's official

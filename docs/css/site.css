@@ -234,3 +234,22 @@ footer nav a:hover { color: var(--text); text-decoration: underline; }
 .dv-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 0; padding: 14px 18px; border-top: 1px solid var(--line); background: var(--s2); font-size: 13.5px; color: var(--text-3); }
 .dv-legend .grow { flex: 1; }
 @media (max-width: 560px) { .dv-list { max-height: 520px; padding: 16px; } }
+
+/* ---- Original firmware vs Studio mode ---- */
+.fwdiff { margin-top: 28px; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 26px 28px; }
+.fwdiff h3 { margin: 0; font-size: 19px; }
+.fwdiff > p { color: var(--text-2); margin: 8px 0 18px; max-width: 760px; }
+.fwdiff-scroll { overflow-x: auto; }
+.fwdiff table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 620px; }
+.fwdiff th, .fwdiff td { text-align: left; vertical-align: top; padding: 11px 14px 11px 0; border-top: 1px solid var(--line); }
+.fwdiff thead th { border-top: 0; font: 600 12px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); padding-bottom: 10px; }
+.fwdiff tbody th { color: var(--text); font-weight: 600; width: 22%; }
+.fwdiff td { color: var(--text-2); }
+.fwdiff td:last-child { display: flex; gap: 8px; }
+.fwdiff td .ic { flex: none; width: 17px; height: 17px; margin-top: 2px; }
+.fwdiff td.ok .ic { color: var(--ok); }
+.fwdiff td.no { color: var(--text); }
+.fwdiff td.no .ic { color: var(--warn); }
+.fwdiff code { font: 13px var(--mono); color: var(--text); background: var(--s3); padding: 1px 5px; border-radius: 4px; }
+.fwdiff-note { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--text-2); font-size: 14.5px; }
+@media (max-width: 560px) { .fwdiff { padding: 20px 16px; } }

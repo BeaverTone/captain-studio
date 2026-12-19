@@ -98,7 +98,7 @@
     </div>
     <div class="wrap hero-foot">
       <div class="statusbar" aria-live="polite">
-        <span><i class="dot"></i><span data-l="fr">Dernière version</span><span data-l="en">Latest version</span> <b data-rel="version">1.2.0</b></span>
+        <span><i class="dot"></i><span data-l="fr">Dernière version</span><span data-l="en">Latest version</span> <b data-rel="version">1.2.1</b></span>
         <span data-rel-show hidden><span data-l="fr">Publiée le</span><span data-l="en">Released</span> <b data-rel="date"></b></span>
         <span>Firmware Studio mode <b data-rel="fw">0.9.8</b></span>
         <span class="grow"></span>
@@ -287,8 +287,8 @@
           <span data-l="en">Two ways to edit. <em>Always reversible.</em></span>
         </h2>
         <p>
-          <span data-l="fr">Garde le firmware d’origine de ta pédale, ou installe Studio mode pour tout débloquer. Tu peux revenir en arrière quand tu veux, en gardant tes pages.</span>
-          <span data-l="en">Keep your pedal’s original firmware, or install Studio mode to unlock everything. You can go back whenever you like and keep your pages.</span>
+          <span data-l="fr">Garde le firmware d’origine de ta pédale, ou installe Studio mode pour éditer en direct. Studio mode ne garde qu’un seul mode : le détail est plus bas. Tu peux revenir en arrière quand tu veux, en gardant tes pages.</span>
+          <span data-l="en">Keep your pedal’s original firmware, or install Studio mode to edit live. Studio mode keeps a single mode: details below. You can go back whenever you like and keep your pages.</span>
         </p>
       </div>
       <div class="modes">
@@ -312,8 +312,73 @@
             <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Écran personnalisé, images et blocs de couleur</span><span data-l="en">Custom screen, pictures and colour blocks</span></li>
             <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Moniteur MIDI complet</span><span data-l="en">Full MIDI monitor</span></li>
             <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Transferts vérifiés (taille + CRC32)</span><span data-l="en">Checked transfers (size + CRC32)</span></li>
+            <li class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Un seul mode : GeekMode, Kemper, LPSW et Time Engine sont retirés</span><span data-l="en">One mode only: GeekMode, Kemper, LPSW and Time Engine are removed</span></li>
           </ul>
         </div>
+      </div>
+      <div class="fwdiff">
+        <h3><span data-l="fr">Ce qui change avec Studio mode</span><span data-l="en">What changes with Studio mode</span></h3>
+        <p><span data-l="fr">Le firmware d’origine (Paint Audio FW5) propose plusieurs modes, choisis en tenant un switch à l’allumage. Studio mode n’en garde qu’un : le SuperMode, avec l’édition live en plus. Comparé au firmware 5.17.1 :</span><span data-l="en">The original firmware (Paint Audio FW5) has several modes, chosen by holding a switch at power-on. Studio mode keeps only one: SuperMode, plus live editing. Compared with firmware 5.17.1:</span></p>
+        <div class="fwdiff-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col"><span data-l="fr">Fonction</span><span data-l="en">Feature</span></th><th scope="col"><span data-l="fr">Firmware d’origine</span><span data-l="en">Original firmware</span></th><th scope="col">Studio mode</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span data-l="fr">SuperMode</span><span data-l="en">SuperMode</span></th>
+              <td><span data-l="fr">Switch A au démarrage : les pages <code>supersetup/</code></span><span data-l="en">Switch A at power-on: the <code>supersetup/</code> pages</span></td>
+              <td class="ok"><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Devient Studio mode : les mêmes pages, à chaque démarrage</span><span data-l="en">Becomes Studio mode: the same pages, at every start</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-l="fr">Lecteur USB (USBSetup)</span><span data-l="en">USB drive (USBSetup)</span></th>
+              <td><span data-l="fr">Switch 1 au démarrage</span><span data-l="en">Switch 1 at power-on</span></td>
+              <td class="ok"><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Toujours là : tenir le switch 1 au démarrage</span><span data-l="en">Still there: hold switch 1 at power-on</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-l="fr">GeekMode</span><span data-l="en">GeekMode</span></th>
+              <td><span data-l="fr">Switch 2 au démarrage : 20 pages <code>geekmode/</code></span><span data-l="en">Switch 2 at power-on: 20 <code>geekmode/</code> pages</span></td>
+              <td class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Retiré</span><span data-l="en">Removed</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-l="fr">Mode Kemper (KPP)</span><span data-l="en">Kemper mode (KPP)</span></th>
+              <td><span data-l="fr">Switch 3 (niveau 1/2) ou C (niveau 3) au démarrage, accordeur à l’écran</span><span data-l="en">Switch 3 (level 1/2) or C (level 3) at power-on, tuner on screen</span></td>
+              <td class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Retiré. La page « Kemper » du supersetup reste.</span><span data-l="en">Removed. The supersetup “Kemper” page stays.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-l="fr">Mode LPSW</span><span data-l="en">LPSW mode</span></th>
+              <td><span data-l="fr">Pages du dossier <code>LPSWmode/</code></span><span data-l="en">Pages of the <code>LPSWmode/</code> folder</span></td>
+              <td class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Retiré</span><span data-l="en">Removed</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-l="fr">Time Engine</span><span data-l="en">Time Engine</span></th>
+              <td><span data-l="fr">Pistes enregistrées et rejouées (<code>[timeengine]</code>, CC 16 à 19 externes)</span><span data-l="en">Recorded and replayed tracks (<code>[timeengine]</code>, external CC 16 to 19)</span></td>
+              <td class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Retiré : ces commandes sont ignorées</span><span data-l="en">Removed: these commands are ignored</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-l="fr">Sans fil 2.4G</span><span data-l="en">2.4G wireless</span></th>
+              <td><span data-l="fr">Réglages <code>WIRELESS_2.4G</code></span><span data-l="en"><code>WIRELESS_2.4G</code> settings</span></td>
+              <td class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Non pris en charge : MIDI par USB et prises DIN</span><span data-l="en">Not supported: MIDI over USB and DIN jacks</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-l="fr">Commandes des switches</span><span data-l="en">Switch commands</span></th>
+              <td><span data-l="fr">PC, CC, CCT, notes, SysEx, Preset, HID, EXPCCchange, auto tap, banques et groupes</span><span data-l="en">PC, CC, CCT, notes, SysEx, Preset, HID, EXPCCchange, auto tap, banks and groups</span></td>
+              <td class="ok"><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Identiques</span><span data-l="en">Same</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-l="fr">Contrôle MIDI externe</span><span data-l="en">External MIDI control</span></th>
+              <td><span data-l="fr">CC 1 à 10, 20, 21 à 30, couleur des LED par SysEx, MIDI thru</span><span data-l="en">CC 1 to 10, 20, 21 to 30, LED colour by SysEx, MIDI thru</span></td>
+              <td class="ok"><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Identique</span><span data-l="en">Same</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-l="fr">En plus avec Studio mode</span><span data-l="en">Added by Studio mode</span></th>
+              <td><span data-l="fr">—</span><span data-l="en">—</span></td>
+              <td class="ok"><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Édition live, écran personnalisé, moniteur MIDI, menu sur la pédale, filtre anti-parasites des pédales EXP</span><span data-l="en">Live editing, custom screen, MIDI monitor, on-pedal menu, noise filter for EXP pedals</span></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="fwdiff-note"><span data-l="fr">Besoin de GeekMode, du mode Kemper ou du Time Engine ? Reviens au firmware d’origine depuis l’app (panneau Firmware, en quelques clics). La pédale retrouve tous ses modes, avec tes pages ou les pages d’usine.</span><span data-l="en">Need GeekMode, Kemper mode or the Time Engine? Go back to the original firmware from the app (Firmware panel, a few clicks). The pedal gets all its modes back, with your pages or the factory pages.</span></p>
       </div>
     </div>
   </section>
@@ -376,7 +441,7 @@
       <div class="dl" id="telecharger">
         <div class="dl-main">
           <p class="kicker" style="margin:0"><span data-l="fr">Téléchargement</span><span data-l="en">Download</span></p>
-          <h2 style="font-size:32px">Captain Studio <span data-rel="version">1.2.0</span></h2>
+          <h2 style="font-size:32px">Captain Studio <span data-rel="version">1.2.1</span></h2>
           <p class="ver"><span data-l="fr">Windows 10 / 11, 64 bits</span><span data-l="en">Windows 10 / 11, 64-bit</span><span data-rel-show hidden> · <b data-rel="size"></b></span></p>
           <a class="btn primary big" href="https://github.com/BeaverTone/captain-studio/releases/latest" data-dl-app><svg class="ic"><use href="#i-down"/></svg><span data-l="fr">Télécharger Captain Studio</span><span data-l="en">Download Captain Studio</span></a>
           <small><span data-l="fr">Gratuit. Hébergé sur GitHub ; aucun compte n’est nécessaire.</span><span data-l="en">Free. Hosted on GitHub; no account needed.</span></small>
