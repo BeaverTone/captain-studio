@@ -4,7 +4,7 @@
 
   // ---- Settings ----------------------------------------------------------
   const REPO = 'BeaverTone/captain-studio';
-  const SUPPORT_URL = '';          // Patreon page; the button stays hidden while empty.
+  const SUPPORT_URL = 'https://ko-fi.com/beavertone';   // Ko-fi page (the Support section links to it).
 
   const root = document.documentElement;
   const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
@@ -56,7 +56,7 @@
   const mb = (n) => (n / 1048576).toLocaleString(root.lang === 'fr' ? 'fr-CA' : 'en-US', { maximumFractionDigits: 0 }) + (root.lang === 'fr' ? ' Mo' : ' MB');
   const kind = (name) => /sha256/i.test(name) ? 'sums' : /firmware/i.test(name) ? 'fw' : /\.(zip|exe|msi)$/i.test(name) ? 'app' : 'other';
   const describe = {
-    app: { fr: 'L’application, prête à lancer', en: 'The app, ready to run' },
+    app: { fr: 'L’application, le firmware Studio mode et le manuel', en: 'The app, the Studio mode firmware and the manual' },
     fw: { fr: 'Le firmware Studio mode seul (déjà inclus dans l’app)', en: 'Studio mode firmware only (already in the app)' },
     sums: { fr: 'Empreintes pour vérifier les fichiers', en: 'Checksums to verify the files' },
     other: { fr: '', en: '' },
@@ -70,7 +70,8 @@
     const fw = assets.find((a) => kind(a.name) === 'fw');
     const version = release.tag_name.replace(/^v/i, '');
     const date = new Date(release.published_at).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-    const fwVersion = fw && (fw.name.match(/(\d+\.\d+\.\d+)/) || [])[1];
+    // Firmware version: from its own file if any, else from the release title (« … + firmware 0.9.8 »).
+    const fwVersion = (fw && (fw.name.match(/(\d+\.\d+\.\d+)/) || [])[1]) || ((release.name || '').match(/firmware\s+(\d+\.\d+\.\d+)/i) || [])[1];
 
     $$('[data-rel="version"]').forEach((el) => { el.textContent = version; });
     $$('[data-rel="date"]').forEach((el) => { el.textContent = date; });
@@ -102,7 +103,7 @@
   }
 
   async function loadRelease() {
-    const KEY = 'cs-release';
+    const KEY = 'cs-release-2';   // bumped when the cached shape changes
     try {
       const cached = JSON.parse(sessionStorage.getItem(KEY) || 'null');
       if (cached && Date.now() - cached.t < 10 * 60 * 1000) { release = cached.r; renderRelease(); return; }
@@ -112,7 +113,7 @@
       if (!res.ok) return;
       const r = await res.json();
       release = {
-        tag_name: r.tag_name, published_at: r.published_at,
+        tag_name: r.tag_name, name: r.name, published_at: r.published_at,
         assets: (r.assets || []).map((a) => ({ name: a.name, size: a.size, browser_download_url: a.browser_download_url })),
       };
       try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), r: release })); } catch (e) { /* ignore */ }
