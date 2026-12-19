@@ -121,6 +121,6 @@
     } catch (e) { /* offline: keep the Releases page links */ }
   }
 
-  setLang(root.lang === 'en' ? 'en' : 'fr', false);
+  setLang(root.lang === 'fr' ? 'fr' : 'en', false);   // English unless the visitor chose French
   loadRelease();
 })();

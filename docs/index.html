@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Captain Studio · Éditeur live pour MIDI Captain STD</title>
-<meta name="description" content="Captain Studio : l’éditeur gratuit pour Windows qui programme les switches, les LED et l’écran du pédalier MIDI Captain STD, en direct. Live editor for the MIDI Captain STD foot controller.">
+<title>Captain Studio · Live editor for the MIDI Captain STD</title>
+<meta name="description" content="Captain Studio: the free Windows editor that programs the switches, LEDs and screen of the MIDI Captain STD foot controller, live. Éditeur live gratuit pour le pédalier MIDI Captain STD.">
 <meta name="theme-color" content="#0c0d10">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/logo-256.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Captain Studio">
-<meta property="og:description" content="L’éditeur live pour ton pédalier MIDI Captain STD. Gratuit, Windows 10 / 11.">
+<meta property="og:description" content="The live editor for your MIDI Captain STD foot controller. Free, Windows 10 / 11.">
 <meta property="og:url" content="https://beavertone.github.io/captain-studio/">
 <meta property="og:image" content="https://beavertone.github.io/captain-studio/img/pedal-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/site.css">
 <script>
-  // Language before first paint: saved choice, else the browser's.
-  (function () { try { var l = localStorage.getItem('cs-lang'); if (!l) l = /^fr\b/i.test(navigator.language || '') ? 'fr' : 'en'; document.documentElement.lang = l; } catch (e) {} })();
+  // Language before first paint: the visitor's saved choice (FR / EN buttons), else English.
+  (function () { try { var l = localStorage.getItem('cs-lang'); document.documentElement.lang = l === 'fr' ? 'fr' : 'en'; } catch (e) {} })();
 </script>
 </head>
 <body>
@@ -55,7 +55,10 @@
       <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
       <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
     </div>
-    <a class="btn primary small" href="#telecharger"><svg class="ic"><use href="#i-down"/></svg><span data-l="fr">Télécharger</span><span data-l="en">Download</span></a>
+    <div class="top-cta">
+      <a class="btn small" href="https://ko-fi.com/beavertone" target="_blank" rel="noopener" title="Ko-fi"><svg class="ic"><use href="#i-heart"/></svg><span data-l="fr">Soutenir sur Ko-fi</span><span data-l="en">Support on Ko-fi</span></a>
+      <a class="btn primary small" href="#telecharger"><svg class="ic"><use href="#i-down"/></svg><span data-l="fr">Télécharger</span><span data-l="en">Download</span></a>
+    </div>
   </div>
 </header>
 
@@ -86,10 +89,10 @@
       </div>
 
       <div class="stage">
-        <img src="img/pedal.webp" width="2000" height="652" fetchpriority="high"
-             data-alt-fr="Rendu du pédalier MIDI Captain STD dans Captain Studio, LED allumées et écran personnalisé"
-             data-alt-en="The MIDI Captain STD as drawn in Captain Studio, LEDs lit and custom screen"
-             alt="Rendu du pédalier MIDI Captain STD dans Captain Studio, LED allumées et écran personnalisé">
+        <img src="img/pedal.webp" width="2000" height="649" fetchpriority="high"
+             data-alt-fr="Rendu du pédalier MIDI Captain STD dans Captain Studio, LED allumées et écran personnalisé avec une image de coucher de soleil"
+             data-alt-en="The MIDI Captain STD as drawn in Captain Studio, LEDs lit and a custom screen with a sunset picture"
+             alt="The MIDI Captain STD as drawn in Captain Studio, LEDs lit and a custom screen with a sunset picture">
       </div>
     </div>
     <div class="wrap hero-foot">
@@ -139,7 +142,7 @@
 
         <!-- Éditeur -->
         <div class="panel" role="tabpanel" id="p-edit" aria-labelledby="t-edit">
-          <figure><img data-shot="ed_main" src="img/fr/ed_main.webp" width="1600" height="1000" data-alt-fr="L’éditeur de Captain Studio : liste des pages, pédale et inspecteur du switch" data-alt-en="The Captain Studio editor: page list, pedal and switch inspector" alt=""></figure>
+          <figure><img data-shot="ed_main" src="img/en/ed_main.webp" width="1600" height="1000" data-alt-fr="L’éditeur de Captain Studio : liste des pages, pédale et inspecteur du switch" data-alt-en="The Captain Studio editor: page list, pedal and switch inspector" alt=""></figure>
           <div class="txt">
             <div>
               <h3><span data-l="fr">Clique un switch, programme-le.</span><span data-l="en">Click a switch, program it.</span></h3>
@@ -156,7 +159,7 @@
 
         <!-- Switches & LED -->
         <div class="panel" role="tabpanel" id="p-led" aria-labelledby="t-led" hidden>
-          <figure><img data-shot="insp" src="img/fr/insp.webp" width="1600" height="1383" loading="lazy" data-alt-fr="Inspecteur de switch : états, commandes par type d’appui et LED" data-alt-en="Switch inspector: states, commands per press type and LEDs" alt=""></figure>
+          <figure><img data-shot="insp" src="img/en/insp.webp" width="1600" height="1383" loading="lazy" data-alt-fr="Inspecteur de switch : états, commandes par type d’appui et LED" data-alt-en="Switch inspector: states, commands per press type and LEDs" alt=""></figure>
           <div class="txt">
             <div>
               <h3><span data-l="fr">Un switch, toutes les possibilités.</span><span data-l="en">One switch, every option.</span></h3>
@@ -173,7 +176,7 @@
 
         <!-- Écran -->
         <div class="panel" role="tabpanel" id="p-screen" aria-labelledby="t-screen" hidden>
-          <figure><img data-shot="custom_card" src="img/fr/custom_card.webp" width="1600" height="851" loading="lazy" data-alt-fr="Éditeur d’écran avec une image et des textes placés au pixel près" data-alt-en="Screen editor with a picture and pixel-placed texts" alt=""></figure>
+          <figure><img data-shot="custom_card" src="img/en/custom_card.webp" width="1600" height="851" loading="lazy" data-alt-fr="Éditeur d’écran avec une image et des textes placés au pixel près" data-alt-en="Screen editor with a picture and pixel-placed texts" alt=""></figure>
           <div class="txt">
             <div>
               <h3><span data-l="fr">L’écran 240 × 240, à ta façon.</span><span data-l="en">The 240 × 240 screen, your way.</span></h3>
@@ -190,7 +193,7 @@
 
         <!-- Base MIDI -->
         <div class="panel" role="tabpanel" id="p-db" aria-labelledby="t-db" hidden>
-          <figure><img data-shot="db" src="img/fr/db.webp" width="1600" height="1101" loading="lazy" data-alt-fr="Base MIDI : la fiche d’un appareil, paramètre par paramètre" data-alt-en="MIDI database: one device, parameter by parameter" alt=""></figure>
+          <figure><img data-shot="db" src="img/en/db.webp" width="1600" height="1101" loading="lazy" data-alt-fr="Base MIDI : la fiche d’un appareil, paramètre par paramètre" data-alt-en="MIDI database: one device, parameter by parameter" alt=""></figure>
           <div class="txt">
             <div>
               <h3><span data-l="fr">Fini les manuels.</span><span data-l="en">No more manuals.</span></h3>
@@ -207,7 +210,7 @@
 
         <!-- Simulation & moniteur -->
         <div class="panel" role="tabpanel" id="p-sim" aria-labelledby="t-sim" hidden>
-          <figure><img data-shot="sim" src="img/fr/sim.webp" width="1600" height="903" loading="lazy" data-alt-fr="Mode simulation : chaque appui affiché avec le message MIDI envoyé" data-alt-en="Simulation mode: each press shown with the MIDI message it sends" alt=""></figure>
+          <figure><img data-shot="sim" src="img/en/sim.webp" width="1600" height="903" loading="lazy" data-alt-fr="Mode simulation : chaque appui affiché avec le message MIDI envoyé" data-alt-en="Simulation mode: each press shown with the MIDI message it sends" alt=""></figure>
           <div class="txt">
             <div>
               <h3><span data-l="fr">Teste avant la scène.</span><span data-l="en">Test before the gig.</span></h3>
@@ -224,7 +227,7 @@
 
         <!-- MAP -->
         <div class="panel" role="tabpanel" id="p-map" aria-labelledby="t-map" hidden>
-          <figure><img data-shot="map" src="img/fr/map.webp" width="1600" height="1449" loading="lazy" data-alt-fr="MAP : les appareils reliés à la pédale, avec ce que chaque switch leur envoie" data-alt-en="MAP: the devices wired to the pedal, with what each switch sends them" alt=""></figure>
+          <figure><img data-shot="map" src="img/en/map.webp" width="1600" height="1449" loading="lazy" data-alt-fr="MAP : les appareils reliés à la pédale, avec ce que chaque switch leur envoie" data-alt-en="MAP: the devices wired to the pedal, with what each switch sends them" alt=""></figure>
           <div class="txt">
             <div>
               <h3><span data-l="fr">Vois ce que tu pilotes.</span><span data-l="en">See what you control.</span></h3>
@@ -240,7 +243,7 @@
 
         <!-- Bibliothèque -->
         <div class="panel" role="tabpanel" id="p-lib" aria-labelledby="t-lib" hidden>
-          <figure><img data-shot="library" src="img/fr/library.webp" width="1600" height="1101" loading="lazy" data-alt-fr="Bibliothèque de pages, dont des pages prêtes pour Valeton GP-200" data-alt-en="Page library, including ready pages for the Valeton GP-200" alt=""></figure>
+          <figure><img data-shot="library" src="img/en/library.webp" width="1600" height="1101" loading="lazy" data-alt-fr="Bibliothèque de pages, dont des pages prêtes pour Valeton GP-200" data-alt-en="Page library, including ready pages for the Valeton GP-200" alt=""></figure>
           <div class="txt">
             <div>
               <h3><span data-l="fr">Tes pages, gardées au chaud.</span><span data-l="en">Your pages, kept safe.</span></h3>
@@ -256,7 +259,7 @@
 
         <!-- Apprendre -->
         <div class="panel" role="tabpanel" id="p-learn" aria-labelledby="t-learn" hidden>
-          <figure><img data-shot="training" src="img/fr/training.webp" width="1600" height="1101" loading="lazy" data-alt-fr="Formation MIDI intégrée, avec schémas et quiz" data-alt-en="Built-in MIDI course, with diagrams and a quiz" alt=""></figure>
+          <figure><img data-shot="training" src="img/en/training.webp" width="1600" height="1101" loading="lazy" data-alt-fr="Formation MIDI intégrée, avec schémas et quiz" data-alt-en="Built-in MIDI course, with diagrams and a quiz" alt=""></figure>
           <div class="txt">
             <div>
               <h3><span data-l="fr">Le MIDI, expliqué simplement.</span><span data-l="en">MIDI, explained simply.</span></h3>
