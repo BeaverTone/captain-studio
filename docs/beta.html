@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beta 1.3 · Captain Studio</title>
-<meta name="description" content="Captain Studio 1.3 beta: support for the MIDI Captain Lite 8, Mini 6 and Nano 4 (never tested on real pedals, beta testers wanted), 15 stage screens, and 1,097 devices with their MIDI guide (642 guides included in the app).">
+<meta name="description" content="Captain Studio 1.3 beta: ready-made pages for the Zoom NEURIG and 52 other devices, 300 more MIDI guides included in the app (1,102 devices in all), 30 stage screens and 2.4G wireless in beta. Beta testers wanted.">
 <meta name="theme-color" content="#0c0d10">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/logo-256.png">
 <link rel="canonical" href="https://beavertone.github.io/captain-studio/beta.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Captain Studio 1.3 beta: testers wanted">
-<meta property="og:description" content="Lite 8, Mini 6 and Nano 4 support, never tested on a real pedal. Own one? Help test it.">
+<meta property="og:title" content="Zoom NEURIG: 4 ready-made pages in the Captain Studio 1.3 beta">
+<meta property="og:description" content="Rigs, programs, effects and looper from your MIDI Captain. Also new: pages for Helix, HeadRush, TONEX, Ampero, Anagram, Kemper and more. A starting point, to adjust to your taste.">
 <meta property="og:url" content="https://beavertone.github.io/captain-studio/beta.html">
-<meta property="og:image" content="https://beavertone.github.io/captain-studio/img/beta/og.jpg">
+<meta property="og:image" content="https://beavertone.github.io/captain-studio/img/beta/og-neurig.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=7">
 <script>
   // Language before first paint: the visitor's saved choice (FR / EN buttons), else English.
   (function () { try { var l = localStorage.getItem('cs-lang'); document.documentElement.lang = l === 'fr' ? 'fr' : 'en'; } catch (e) {} })();
@@ -46,11 +46,14 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="img/logo-256.png" alt="" width="32" height="32"><b>Captain Studio</b></a>
-    <nav class="nav" aria-label="Sections">
+    <nav class="nav nav-long" aria-label="Sections">
       <a href="./"><span data-l="fr">Accueil</span><span data-l="en">Home</span></a>
-      <a href="#pedales"><span data-l="fr">Nouvelles pédales</span><span data-l="en">New pedals</span></a>
+      <a href="#neurig">Zoom NEURIG</a>
+      <a href="#pages">Pages</a>
+      <a href="#appareils"><span data-l="fr">Appareils</span><span data-l="en">Devices</span></a>
+      <a href="#sans-fil"><span data-l="fr">Sans-fil (bêta)</span><span data-l="en">Wireless (beta)</span></a>
       <a href="#testeurs"><span data-l="fr">Bêta-testeurs</span><span data-l="en">Beta testers</span></a>
-      <a href="#nouveautes"><span data-l="fr">Nouveautés</span><span data-l="en">What’s new</span></a>
+      <a href="#commentaires"><span data-l="fr">Commentaires</span><span data-l="en">Comments</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Langue / Language">
       <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
@@ -71,205 +74,304 @@
         <div>
           <p class="kicker"><span class="beta-tag"><span data-l="fr">Bêta</span><span data-l="en">Beta</span></span> Captain Studio 1.3</p>
           <h1>
-            <span data-l="fr">Trois nouvelles pédales.<br><em>Testeurs recherchés.</em></span>
-            <span data-l="en">Three new pedals.<br><em>Testers wanted.</em></span>
+            <span data-l="fr">160 nouvelles pages.<br><em>300 nouveaux appareils.</em></span>
+            <span data-l="en">160 new pages.<br><em>300 new devices.</em></span>
           </h1>
           <p class="lead">
-            <span data-l="fr">La prochaine version de Captain Studio ajoute les MIDI Captain Lite 8, Mini 6 et Nano 4. <b>Aucune des trois n’a encore été essayée sur une vraie pédale.</b> On cherche des bêta-testeurs.</span>
-            <span data-l="en">The next Captain Studio adds the MIDI Captain Lite 8, Mini 6 and Nano 4. <b>None of the three has been tried on a real pedal yet.</b> We are looking for beta testers.</span>
+            <span data-l="fr">La bêta de Captain Studio 1.3 est là, avec des pages toutes faites pour les multi-effets d’aujourd’hui, et près de deux fois plus de guides MIDI dans l’app. Choisis ton appareil, ajoute sa page, ajuste-la à ton goût.</span>
+            <span data-l="en">The Captain Studio 1.3 beta is here, with ready-made pages for today’s multi-effects, and nearly twice as many MIDI guides in the app. Pick your device, add its page, adjust it to your taste.</span>
           </p>
         </div>
         <div class="hero-cta">
           <div class="row">
-            <a class="btn primary big" href="#testeurs"><span data-l="fr">Devenir bêta-testeur</span><span data-l="en">Become a beta tester</span></a>
-            <a class="btn big" href="#nouveautes"><span data-l="fr">Voir les nouveautés</span><span data-l="en">See what’s new</span></a>
+            <a class="btn primary big" href="#pages"><span data-l="fr">Voir les nouvelles pages</span><span data-l="en">See the new pages</span></a>
+            <a class="btn big" href="#testeurs"><span data-l="fr">Devenir bêta-testeur</span><span data-l="en">Become a beta tester</span></a>
           </div>
         </div>
       </div>
 
-      <div class="trio">
-        <img src="img/beta/pedal-lite8.webp" width="987" height="417" style="flex-grow:2.367" fetchpriority="high" data-alt-fr="MIDI Captain Lite 8 dessinée dans Captain Studio, 8 switches allumés" data-alt-en="MIDI Captain Lite 8 as drawn in Captain Studio, 8 switches lit" alt="MIDI Captain Lite 8 as drawn in Captain Studio, 8 switches lit">
-        <img src="img/beta/pedal-mini6.webp" width="687" height="417" style="flex-grow:1.647" data-alt-fr="MIDI Captain Mini 6 dessinée dans Captain Studio, 6 switches allumés" data-alt-en="MIDI Captain Mini 6 as drawn in Captain Studio, 6 switches lit" alt="MIDI Captain Mini 6 as drawn in Captain Studio, 6 switches lit">
-        <img src="img/beta/pedal-nano4.webp" width="542" height="417" style="flex-grow:1.3" data-alt-fr="MIDI Captain Nano 4 dessinée dans Captain Studio, 4 switches allumés" data-alt-en="MIDI Captain Nano 4 as drawn in Captain Studio, 4 switches lit" alt="MIDI Captain Nano 4 as drawn in Captain Studio, 4 switches lit">
-      </div>
+      <section class="star" id="neurig" aria-labelledby="neurig-t">
+        <div class="star-head">
+          <div>
+            <span class="star-tag"><span data-l="fr">En vedette</span><span data-l="en">Featured</span></span>
+            <h2 id="neurig-t"><span data-l="fr">Zoom NEURIG : <em>ses 4 pages sont prêtes.</em></span><span data-l="en">Zoom NEURIG: <em>its 4 pages are ready.</em></span></h2>
+            <p><span data-l="fr">Tu viens d’avoir le multi-effet de l’heure ? Change de Rig, de programme et d’effets au pied, depuis ta MIDI Captain. Son guide MIDI est aussi dans l’app, avec 97 commandes.</span><span data-l="en">Just got the multi-effects everyone is talking about? Change Rigs, programs and effects with your foot, from your MIDI Captain. Its MIDI guide is in the app too, with 97 commands.</span></p>
+          </div>
+          <div class="star-cta">
+            <a class="btn primary big" data-beta-dl href="https://github.com/BeaverTone/captain-studio/releases/download/v1.3.0-beta.1/CaptainStudio-1.3.0-beta.1-win64.zip"><svg class="ic"><use href="#i-down"/></svg><span data-l="fr">Télécharger la bêta</span><span data-l="en">Download the beta</span></a>
+          </div>
+        </div>
+        <div class="star-screens">
+          <figure><img src="img/beta/neurig-rigs.webp" width="480" height="480" alt=""><figcaption><b><span data-l="fr">Rigs + programmes</span><span data-l="en">Rigs + programs</span></b><span data-l="fr">Programmes A à D, et un Rig par switch.</span><span data-l="en">Programs A to D, and one Rig per switch.</span></figcaption></figure>
+          <figure><img src="img/beta/neurig-footswitchs.webp" width="480" height="480" alt=""><figcaption><b><span data-l="fr">Footswitchs</span><span data-l="en">Footswitches</span></b><span data-l="fr">Les 4 du NEURIG, plus bypass, tap tempo et accordeur.</span><span data-l="en">The NEURIG’s 4, plus bypass, tap tempo and tuner.</span></figcaption></figure>
+          <figure><img src="img/beta/neurig-effets.webp" width="480" height="480" alt=""><figcaption><b><span data-l="fr">Effets au choix</span><span data-l="en">Effects of your choice</span></b><span data-l="fr">8 effets sur 8 switches, à choisir dans chaque Rig.</span><span data-l="en">8 effects on 8 switches, to choose in each Rig.</span></figcaption></figure>
+          <figure><img src="img/beta/neurig-looper.webp" width="480" height="480" alt=""><figcaption><b><span data-l="fr">Looper</span><span data-l="en">Looper</span></b><span data-l="fr">Enregistrer, stop, annuler, effacer, et tes 4 programmes.</span><span data-l="en">Record, stop, undo, clear, and your 4 programs.</span></figcaption></figure>
+        </div>
+        <div class="star-foot">
+          <p><b><span data-l="fr">Il te faut :</span><span data-l="en">You need:</span></b> <span data-l="fr">le firmware 1.50 ou plus récent sur le NEURIG, MIDI In activé dans son System Menu, et un câble MIDI vers mini-jack 3,5 mm TRS, type A.</span><span data-l="en">firmware 1.50 or later on the NEURIG, MIDI In turned on in its System Menu, and a MIDI to 3.5 mm TRS cable, type A.</span></p>
+          <p><b><span data-l="fr">Pas encore essayé sur un vrai NEURIG.</span><span data-l="en">Not tried on a real NEURIG yet.</span></b> <span data-l="fr">Les pages viennent du tableau MIDI officiel de Zoom. Tu en as un ? <a href="#commentaires">Dis-nous ce qui marche</a>.</span><span data-l="en">The pages come from Zoom’s official MIDI chart. Do you own one? <a href="#commentaires">Tell us what works</a>.</span></p>
+        </div>
+      </section>
     </div>
     <div class="wrap hero-foot">
       <div class="statusbar" aria-live="polite">
-        <span data-beta-wait><i class="dot warn"></i><span data-l="fr">Bêta en préparation, téléchargement bientôt</span><span data-l="en">Beta in preparation, download coming soon</span></span>
-        <span data-beta-ready hidden><i class="dot"></i><span data-l="fr">Bêta disponible</span><span data-l="en">Beta available</span> <b data-beta="version"></b></span>
+        <span><i class="dot"></i><span data-l="fr">Bêta disponible</span><span data-l="en">Beta available</span> <b data-beta="version">1.3.0-beta.1</b></span>
         <span class="grow"></span>
         <span><span data-l="fr">Version stable</span><span data-l="en">Stable version</span> <b data-rel="version">1.2.2</b></span>
       </div>
     </div>
   </div>
 
-  <!-- ============================================================ the new pedals -->
-  <section id="pedales">
+  <!-- ============================================================ the new pages -->
+  <section id="pages">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span data-l="fr">Nouvelles pédales</span><span data-l="en">New pedals</span></p>
+        <p class="kicker"><span data-l="fr">Nouvelles pages</span><span data-l="en">New pages</span></p>
         <h2>
-          <span data-l="fr">Lite 8, Mini 6, Nano 4 : <em>pas encore testées.</em></span>
-          <span data-l="en">Lite 8, Mini 6, Nano 4: <em>not tested yet.</em></span>
+          <span data-l="fr">Ton appareil a <em>déjà sa page.</em></span>
+          <span data-l="en">Your device <em>already has its page.</em></span>
         </h2>
         <p>
-          <span data-l="fr">Leur support a été écrit à partir des firmwares officiels, puis vérifié sur ordinateur seulement. On n’a aucune de ces trois pédales. Tout peut bien marcher, ou pas : seul un essai sur une vraie pédale le dira.</span>
-          <span data-l="en">Their support was written from the official firmware files, then checked on a computer only. We do not own any of these three pedals. It may all work, or not: only a try on a real pedal will tell.</span>
+          <span data-l="fr">Presets, scènes, effets, looper, accordeur : les commandes sont déjà sur les switches, et une fiche dit quoi régler sur l’appareil. La bibliothèque passe de 8 à 168 pages, rangées par marque.</span>
+          <span data-l="en">Presets, scenes, effects, looper, tuner: the commands are already on the switches, and a card says what to set on the device. The library grows from 8 to 168 pages, sorted by brand.</span>
         </p>
       </div>
-
-      <div class="models">
-        <article class="mode">
-          <img src="img/beta/pedal-lite8.webp" width="987" height="417" loading="lazy" alt="">
-          <h3>Lite 8</h3>
-          <span class="untested"><span data-l="fr">Jamais testée</span><span data-l="en">Never tested</span></span>
-          <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">8 switches, 24 LED</span><span data-l="en">8 switches, 24 LEDs</span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Encodeur, EXP 1 et EXP 2</span><span data-l="en">Encoder, EXP 1 and EXP 2</span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Changer de page : appui long sur 4 ou D</span><span data-l="en">Page change: long press on 4 or D</span></li>
-          </ul>
-        </article>
-        <article class="mode">
-          <img src="img/beta/pedal-mini6.webp" width="687" height="417" loading="lazy" alt="">
-          <h3>Mini 6</h3>
-          <span class="untested"><span data-l="fr">Jamais testée</span><span data-l="en">Never tested</span></span>
-          <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">6 switches, 18 LED</span><span data-l="en">6 switches, 18 LEDs</span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Menu de la pédale aux switches : tenir B à l’allumage</span><span data-l="en">On-pedal menu with the switches: hold B at power-on</span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Changer de page : appui long sur 3 ou C</span><span data-l="en">Page change: long press on 3 or C</span></li>
-          </ul>
-        </article>
-        <article class="mode">
-          <img src="img/beta/pedal-nano4.webp" width="542" height="417" loading="lazy" alt="">
-          <h3>Nano 4</h3>
-          <span class="untested"><span data-l="fr">Jamais testée</span><span data-l="en">Never tested</span></span>
-          <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">4 switches, 12 LED</span><span data-l="en">4 switches, 12 LEDs</span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Menu de la pédale aux switches : tenir B à l’allumage</span><span data-l="en">On-pedal menu with the switches: hold B at power-on</span></li>
-            <li><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Changer de page : appui long sur 2 ou B</span><span data-l="en">Page change: long press on 2 or B</span></li>
-          </ul>
-        </article>
-      </div>
-
+      <figure class="libshot">
+        <img data-l="fr" src="img/beta/library-fr.webp" width="1920" height="1290" loading="lazy" alt="La bibliothèque de Captain Studio, rangée par marque">
+        <img data-l="en" src="img/beta/library-en.webp" width="1920" height="1290" loading="lazy" alt="The Captain Studio library, sorted by brand">
+      </figure>
+      <dl class="brands">
+        <!-- pages:start -->
+        <div class="hot"><dt>Zoom <i>5 pages</i></dt><dd><a href="#neurig">NEURIG</a> (<span data-l="fr">4 pages, en vedette</span><span data-l="en">4 pages, featured</span>), G11</dd></div>
+        <div><dt>Blackstar <i>9 pages</i></dt><dd>ID:X Floor One, ID:X Floor Two, ID:X Floor Three</dd></div>
+        <div><dt>BOSS <i>4 pages</i></dt><dd>GX-100, GT-1000CORE</dd></div>
+        <div><dt>Darkglass <i>3 pages</i></dt><dd>Anagram</dd></div>
+        <div><dt>Eventide <i>2 pages</i></dt><dd>H90</dd></div>
+        <div><dt>Fender <i>3 pages</i></dt><dd>Tone Master Pro</dd></div>
+        <div><dt>Fractal Audio Systems <i>10 pages</i></dt><dd>VP4, FM9, Axe-Fx III</dd></div>
+        <div><dt>HeadRush <i>22 pages</i></dt><dd>Prime, Core, Flex Prime, Pedalboard, Gigboard, MX5</dd></div>
+        <div><dt>Hotone <i>29 pages</i></dt><dd>Ampero, Ampero II, Ampero II Stomp, Ampero II Stage, Verbera, Freqlux, Voclas, Pulze Jr.</dd></div>
+        <div><dt>IK Multimedia <i>7 pages</i></dt><dd>TONEX Pedal, TONEX ONE+, TONEX Board</dd></div>
+        <div><dt>Kemper <i>9 pages</i></dt><dd>PROFILER Stage, PROFILER Head, PROFILER Rack</dd></div>
+        <div><dt>Line 6 <i>31 pages</i></dt><dd>Helix Floor, Helix LT, Helix Rack, HX Stomp, HX Stomp XL, HX Effects, HX One, Helix Stadium, Helix Stadium XL</dd></div>
+        <div><dt>Mooer <i>10 pages</i></dt><dd>GE200 Pro, GE300, GE1000</dd></div>
+        <div><dt>Sonicake <i>4 pages</i></dt><dd>Matribox II Pro</dd></div>
+        <div><dt>Steven Slate Drums <i>1 page</i></dt><dd>SSD Sampler 5</dd></div>
+        <div><dt>TC Electronic <i>2 pages</i></dt><dd>Plethora X5</dd></div>
+        <div><dt>Valeton <i>17 pages</i></dt><dd>GP-200, GP-200LT, GP-150, GP-180, GP-50</dd></div>
+        <!-- pages:end -->
+      </dl>
       <div class="note">
         <svg class="ic"><use href="#i-shield"/></svg>
         <div>
-          <span data-l="fr"><b>Choisis toujours le bon modèle.</b> Compte les switches : 8 = Lite, 6 = Mini, 4 = Nano. Installer le firmware d’un autre modèle peut endommager la pédale.</span>
-          <span data-l="en"><b>Always pick the right model.</b> Count the switches: 8 = Lite, 6 = Mini, 4 = Nano. Installing another model’s firmware may damage the pedal.</span>
-        </div>
-      </div>
-      <div class="note">
-        <svg class="ic"><use href="#i-shield"/></svg>
-        <div>
-          <span data-l="fr"><b>Ne charge jamais des piles alcalines.</b> La charge est désactivée par défaut, et elle n’a jamais été essayée sur ces trois modèles. Active-la seulement avec des piles AA rechargeables Ni-MH.</span>
-          <span data-l="en"><b>Never charge alkaline batteries.</b> Charging is off by default, and it has never been tried on these three models. Turn it on only with rechargeable Ni-MH AA batteries.</span>
-        </div>
-      </div>
-
-      <div class="fwdiff tests">
-        <h3><span data-l="fr">Ce qui est testé, et ce qui ne l’est pas</span><span data-l="en">What is tested, and what is not</span></h3>
-        <div class="fwdiff-scroll">
-        <table>
-          <thead><tr><th scope="col"><span data-l="fr">Pédale</span><span data-l="en">Pedal</span></th><th scope="col"><span data-l="fr">Sur ordinateur</span><span data-l="en">On a computer</span></th><th scope="col"><span data-l="fr">Sur une vraie pédale</span><span data-l="en">On a real pedal</span></th></tr></thead>
-          <tbody>
-            <tr>
-              <th scope="row">STD (10 switches)</th>
-              <td><span data-l="fr">Testée</span><span data-l="en">Tested</span></td>
-              <td class="ok"><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Démarrage, pages, édition live et switches testés. Restent à vérifier : pédales d’expression, menu de la pédale et prises MIDI DIN.</span><span data-l="en">Start-up, pages, live editing and switches tested. Still to check: expression pedals, on-pedal menu and DIN MIDI jacks.</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Lite 8</th>
-              <td><span data-l="fr">Testée</span><span data-l="en">Tested</span></td>
-              <td class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Aucun test. Testeurs requis.</span><span data-l="en">No test at all. Testers needed.</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Mini 6</th>
-              <td><span data-l="fr">Testée</span><span data-l="en">Tested</span></td>
-              <td class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Aucun test. Testeurs requis.</span><span data-l="en">No test at all. Testers needed.</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Nano 4</th>
-              <td><span data-l="fr">Testée</span><span data-l="en">Tested</span></td>
-              <td class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Aucun test. Testeurs requis.</span><span data-l="en">No test at all. Testers needed.</span></td>
-            </tr>
-          </tbody>
-        </table>
+          <span data-l="fr"><b>Une base de départ, pas encore testée.</b> Ces nouvelles pages ont été faites à partir des guides MIDI des appareils, puis vérifiées sur ordinateur. Elles n’ont pas été essayées sur les vrais appareils ; seule celle de SSD Sampler 5 l’a été, dans REAPER. Essaie-les chez toi avant de jouer, puis change les switches, les couleurs et les textes à ton goût.</span>
+          <span data-l="en"><b>A starting point, not tested yet.</b> These new pages were made from the devices’ MIDI guides, then checked on a computer. They have not been tried on the real devices; only the SSD Sampler 5 one has, in REAPER. Try them at home before you play, then change the switches, colours and texts to your taste.</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================ beta testers -->
-  <section id="testeurs" class="band">
+  <!-- ============================================================ the new devices -->
+  <section id="appareils" class="band">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span data-l="fr">Bêta-testeurs</span><span data-l="en">Beta testers</span></p>
+        <p class="kicker"><span data-l="fr">Nouveaux appareils</span><span data-l="en">New devices</span></p>
         <h2>
-          <span data-l="fr">Tu as une Lite, une Mini ou une Nano ? <em>On a besoin de toi.</em></span>
-          <span data-l="en">Own a Lite, a Mini or a Nano? <em>We need you.</em></span>
+          <span data-l="fr">300 guides MIDI <em>de plus dans l’app.</em></span>
+          <span data-l="en">300 more MIDI guides <em>in the app.</em></span>
         </h2>
         <p>
-          <span data-l="fr">Un seul essai complet par modèle nous apprend déjà l’essentiel. Même « tout marche » est un résultat utile.</span>
-          <span data-l="en">Even one full try per model tells us most of what we need. Even “everything works” is a useful result.</span>
+          <span data-l="fr">Un guide donne le nom de chaque commande d’un appareil : tu choisis « Reverb on/off » dans une liste, pas un numéro. Parmi les nouveaux : Zoom NEURIG, Line 6 Helix et HX, HeadRush, TONEX, Darkglass Anagram, Fractal Axe-Fx III, FM9 et VP4, Mooer GE, BOSS GT-1000CORE et Eventide H90.</span>
+          <span data-l="en">A guide names every command of a device: you pick “Reverb on/off” from a list, not a number. Among the new ones: Zoom NEURIG, Line 6 Helix and HX, HeadRush, TONEX, Darkglass Anagram, Fractal Axe-Fx III, FM9 and VP4, Mooer GE, BOSS GT-1000CORE and Eventide H90.</span>
         </p>
       </div>
-      <div class="steps">
-        <div class="step"><h3><span data-l="fr">Écris-nous</span><span data-l="en">Get in touch</span></h3><p><span data-l="fr">Sur <a href="https://github.com/BeaverTone/captain-studio/issues" target="_blank" rel="noopener">GitHub</a>, avec ton modèle de pédale. Il faut un compte GitHub, gratuit.</span><span data-l="en">On <a href="https://github.com/BeaverTone/captain-studio/issues" target="_blank" rel="noopener">GitHub</a>, with your pedal model. You need a free GitHub account.</span></p></div>
-        <div class="step"><h3><span data-l="fr">Protège ta pédale</span><span data-l="en">Protect your pedal</span></h3><p><span data-l="fr">Télécharge le firmware d’origine de <b>ton</b> modèle chez <a href="https://paintaudio.com/pages/surports" target="_blank" rel="noopener">Paint Audio</a>. Allume ensuite la pédale en tenant le switch 1, et copie tout son lecteur USB sur ton ordinateur.</span><span data-l="en">Download the original firmware for <b>your</b> model from <a href="https://paintaudio.com/pages/surports" target="_blank" rel="noopener">Paint Audio</a>. Then power the pedal on while holding switch 1, and copy its whole USB drive to your computer.</span></p></div>
-        <div class="step"><h3><span data-l="fr">Essaie</span><span data-l="en">Try it</span></h3><p><span data-l="fr">Dès que la bêta est en ligne : choisis ton modèle dans l’app, installe Studio mode, puis suis la liste ci-dessous.</span><span data-l="en">Once the beta is online: pick your model in the app, install Studio mode, then follow the list below.</span></p></div>
-        <div class="step"><h3><span data-l="fr">Raconte</span><span data-l="en">Report</span></h3><p><span data-l="fr">Laisse tes commentaires et tes bugs sur <a href="https://github.com/BeaverTone/captain-studio/issues" target="_blank" rel="noopener">GitHub</a> : ce qui marche, ce qui ne marche pas, et une photo de la pédale.</span><span data-l="en">Leave your comments and bugs on <a href="https://github.com/BeaverTone/captain-studio/issues" target="_blank" rel="noopener">GitHub</a>: what works, what does not, and a photo of the pedal.</span></p></div>
+      <div class="figures">
+        <div><b data-l="fr">1 102</b><b data-l="en">1,102</b><span data-l="fr">appareils avec leur guide MIDI, en comptant la base libre MIDI Guide de GitHub (820 avant)</span><span data-l="en">devices with their MIDI guide, counting the free MIDI Guide database on GitHub (820 before)</span></div>
+        <div><b>665</b><span data-l="fr">de ces guides sont inclus dans l’app, sans téléchargement (365 avant)</span><span data-l="en">of these guides are included in the app, no download needed (365 before)</span></div>
+        <div><b data-l="fr">50 000</b><b data-l="en">50,000</b><span data-l="fr">paramètres environ dans les guides inclus (12 000 avant)</span><span data-l="en">parameters or so in the included guides (12,000 before)</span></div>
+        <div><b>238</b><span data-l="fr">marques en tout (160 avant)</span><span data-l="en">brands in all (160 before)</span></div>
       </div>
+      <details class="more">
+        <!-- guides-title:start -->
+          <summary><span data-l="fr">Voir les 300 nouveaux guides, marque par marque</span><span data-l="en">See the 300 new guides, brand by brand</span></summary>
+        <!-- guides-title:end -->
+        <dl class="brands">
+          <!-- guides:start -->
+          <div><dt>ADJ</dt><dd>DMX Operator 384, Scene Setter</dd></div>
+          <div><dt>Alexander Pedals</dt><dd>Colour Theory, Defender, Dynaflanger, Fever Pitch, Forget-Me-Not, History Lesson Vol. 3, Luminous, Marshmallow, Now We Are Ghosts, Oblivion, Quadrant, Radical Delay DX, Rewind, Sky 5000, Space Force, Space Race, Sugarcube, Super Neo-Matic, Super Radical Delay, Superball, Syntax Error 2, Syntax Error XP</dd></div>
+          <div><dt>Allen &amp; Heath</dt><dd>Avantis, CQ, dLive, GLD, iLive, Qu, Qu-5 / Qu-6 / Qu-7, SQ</dd></div>
+          <div><dt>ALM Busy Circuits</dt><dd>MFX Pedal</dd></div>
+          <div><dt>American DJ</dt><dd>DMX DJ, DMX Operator II, Scene Setter-48</dd></div>
+          <div><dt>amsynth</dt><dd>amsynth</dd></div>
+          <div><dt>Apple</dt><dd>MainStage ES1, MainStage Vintage B3 B4D mode, MainStage Vintage B3 Crumar mode, MainStage Vintage B3 Nord Electro mode, MainStage Vintage B3 VK or CX mode, MainStage Vintage Electric Piano</dd></div>
+          <div><dt>ArKaos</dt><dd>GrandVJ Full Mixer Mode, GrandVJ Selected Mixer Mode</dd></div>
+          <div><dt>Avolites</dt><dd>Pearl Expert</dd></div>
+          <div><dt>Bananana Effects</dt><dd>Quimera</dd></div>
+          <div><dt>Becos</dt><dd>TS8-MS</dd></div>
+          <div><dt>Beetronics</dt><dd>Seabee, Seabee Lite</dd></div>
+          <div><dt>Behringer</dt><dd>BM-11M, BM-14M, BM-15M, BM-18M, X32, XR18</dd></div>
+          <div><dt>BFD Drums</dt><dd>BFD3</dd></div>
+          <div><dt>Bondi Effects</dt><dd>Art Van Delay</dd></div>
+          <div><dt>BOSS</dt><dd>GT-1000CORE, SL-2</dd></div>
+          <div><dt>ChamSys</dt><dd>MagicQ</dd></div>
+          <div><dt>Chase Bliss</dt><dd>Bad Mood, Big Time, Condor HiFi, Warped Vinyl HiFi, Warped Vinyl MKII</dd></div>
+          <div><dt>Chauvet</dt><dd>DMX-40B, DMX-70, Obey 40</dd></div>
+          <div><dt>Coffee Shop Pedals</dt><dd>Cold Brew, London Fog, Portafilter</dd></div>
+          <div><dt>Cornerstone</dt><dd>Nucleo</dd></div>
+          <div><dt>Darkglass</dt><dd>Anagram</dd></div>
+          <div><dt>Dawner Prince</dt><dd>Boonar Tube Deluxe, Eclipsa</dd></div>
+          <div><dt>Decibel Eleven</dt><dd>Dirt Clod, Split Personality, Time After Time</dd></div>
+          <div><dt>Digital Suburban</dt><dd>Dexed</dd></div>
+          <div><dt>DigiTech</dt><dd>Bass Whammy Chordial, MonoNeon Whammy V</dd></div>
+          <div><dt>Dr. Scientist</dt><dd>Dusk, Phreak</dd></div>
+          <div><dt>drolo</dt><dd>Kanopi</dd></div>
+          <div><dt>Electrix</dt><dd>Filter Factory, MO-FX</dd></div>
+          <div><dt>Electronic Audio Experiments</dt><dd>Scattering, Sending</dd></div>
+          <div><dt>Elektron</dt><dd>Analog Drive</dd></div>
+          <div><dt>Empress</dt><dd>Phaser, ZOIA</dd></div>
+          <div><dt>Endorphin.es</dt><dd>Ghost Pedal</dd></div>
+          <div><dt>ENTTEC</dt><dd>DMXIS</dd></div>
+          <div><dt>ETC</dt><dd>Express, SmartFade</dd></div>
+          <div><dt>Eventide</dt><dd>H90</dd></div>
+          <div><dt>Expert Sleepers</dt><dd>Augustus Loop, Crossfade Loop Synth, Warbler</dd></div>
+          <div><dt>FabFilter</dt><dd>One, Twin 3</dd></div>
+          <div><dt>FluidSynth</dt><dd>FluidSynth</dd></div>
+          <div><dt>Fractal Audio Systems</dt><dd>Axe-Fx III, FM9, VP4</dd></div>
+          <div><dt>Gamechanger Audio</dt><dd>Auto Series Chorus, Auto Series Delay, Auto Series Reverb, Bigsby Pedal</dd></div>
+          <div><dt>GFI System</dt><dd>Solis Ventus</dd></div>
+          <div><dt>GForce</dt><dd>Minimonsta</dd></div>
+          <div><dt>GSi</dt><dd>VB3-II</dd></div>
+          <div><dt>HeadRush</dt><dd>Gigboard, MX5, Pedalboard, Prime</dd></div>
+          <div><dt>Ibanez</dt><dd>LD303 Layer Delayer</dd></div>
+          <div><dt>IK Multimedia</dt><dd>TONEX ONE+, TONEX Pedal</dd></div>
+          <div><dt>Keeley</dt><dd>Nocturne, RK2000 Funk Siren Delay</dd></div>
+          <div><dt>Kemper</dt><dd>PROFILER Stage</dd></div>
+          <div><dt>Laney</dt><dd>Supergrace</dd></div>
+          <div><dt>LennarDigital</dt><dd>Sylenth1</dd></div>
+          <div><dt>Line 6</dt><dd>Helix Floor, Helix LT, Helix Rack, HX Effects, HX Stomp, HX Stomp XL</dd></div>
+          <div><dt>MaestroDMX</dt><dd>MaestroDMX</dd></div>
+          <div><dt>Matthews Effects</dt><dd>The Technician, The Traveler</dd></div>
+          <div><dt>Mentha Works</dt><dd>Monk Echo</dd></div>
+          <div><dt>Midas</dt><dd>M32R</dd></div>
+          <div><dt>Mooer</dt><dd>GE200 Pro, GE300, GE1000, Ocean Machine II</dd></div>
+          <div><dt>Moog</dt><dd>Model 15</dd></div>
+          <div><dt>Munt</dt><dd>MT-32 Emulator</dd></div>
+          <div><dt>Native Instruments</dt><dd>Amati Viola, Guarneri Violin, Stradivari Cello, Stradivari Violin</dd></div>
+          <div><dt>Neunaber</dt><dd>Illumine</dd></div>
+          <div><dt>NSI</dt><dd>MC 1616</dd></div>
+          <div><dt>Old Blood Noise Endeavors</dt><dd>Bathing, Beam Splitter V2, Black Fountain Stereo, Dark Star Stereo, Float V2, IOTA, MTET, Parting, Setback</dd></div>
+          <div><dt>Orchestral Tools</dt><dd>Capsule</dd></div>
+          <div><dt>Pigtronix</dt><dd>Infinity 3</dd></div>
+          <div><dt>Poly Effects</dt><dd>Ample, Flat V, Kanso, Trails, Verbs</dd></div>
+          <div><dt>Polyend</dt><dd>Loop, Mess</dd></div>
+          <div><dt>Quilter Labs</dt><dd>Elevate</dd></div>
+          <div><dt>Rakarrack</dt><dd>Rakarrack-plus</dd></div>
+          <div><dt>Ramble FX</dt><dd>Kismet</dd></div>
+          <div><dt>Reason Studios</dt><dd>Reason 10 Alligator, Reason 10 Audiomatic, Reason 10 BV512 Vocoder, Reason 10 CF-101 Chorus, Reason 10 Combinator, Reason 10 COMP-01 Compressor, Reason 10 D-11 Distortion, Reason 10 DDL-1 Delay, Reason 10 Dr. Octo Rex, Reason 10 ECF-42 Filter, Reason 10 ID8 Instrument, Reason 10 Kong, Reason 10 Line Mixer 6-2, Reason 10 Malström, Reason 10 Matrix, Reason 10 MClass Compressor, Reason 10 MClass Equalizer, Reason 10 MClass Maximizer, Reason 10 MClass Stereo Imager, Reason 10 Mixer 14-2, Reason 10 Mixer Channel Strip, Reason 10 Mixer Master Section, Reason 10 Neptune, Reason 10 NN-19, Reason 10 NN-XT, Reason 10 PEQ2 Param. EQ, Reason 10 PH-90 Phaser, Reason 10 Pulsar, Reason 10 Pulveriser, Reason 10 Redrum, Reason 10 RPG-8 Arpeggiator, Reason 10 RV-7 Reverb, Reason 10 RV7000 Reverb, Reason 10 Scream 4, Reason 10 Subtractor, Reason 10 The Echo, Reason 10 Thor, Reason 10 UN-16 Unison</dd></div>
+          <div><dt>Red Panda</dt><dd>Bitmap 2, Context 2, Particle 2, Radius, Raster 2</dd></div>
+          <div><dt>Renewed Vision</dt><dd>ProPresenter</dd></div>
+          <div><dt>Roland</dt><dd>BRIDGE CAST, BRIDGE CAST X, M-200i, M-300, M-480, M-5000 / M-5000C, VM-3100 / VM-3100Pro</dd></div>
+          <div><dt>setBfree</dt><dd>setBfree</dd></div>
+          <div><dt>Seymour Duncan</dt><dd>Silver Lake</dd></div>
+          <div><dt>Sheeran Loopers</dt><dd>Looper X</dd></div>
+          <div><dt>Sherman</dt><dd>Filterbank 2</dd></div>
+          <div><dt>Show Buddy</dt><dd>Show Buddy Active</dd></div>
+          <div><dt>Show Cue Systems</dt><dd>SCS 11</dd></div>
+          <div><dt>Showtec</dt><dd>SC-2412</dd></div>
+          <div><dt>Sonulab</dt><dd>StompStation, StompStation Pro</dd></div>
+          <div><dt>SooperLooper</dt><dd>SooperLooper EDP preset</dd></div>
+          <div><dt>Source Audio</dt><dd>Collider, Encounter, EQ2, Nemesis ADT, Soundblox 2 Orbital Modulator, Ultrawave Bass, Ventris</dd></div>
+          <div><dt>Spitfire Audio</dt><dd>Symphonic Strings</dd></div>
+          <div><dt>Stairville</dt><dd>DMX DC-136, DMX DC-192, DMX-Master I</dd></div>
+          <div><dt>Steinberg</dt><dd>The Grand 3</dd></div>
+          <div><dt>Steven Slate Drums</dt><dd>SSD Sampler 5</dd></div>
+          <div><dt>Stone Deaf</dt><dd>Syncopy, Tremotron</dd></div>
+          <div><dt>SubDecay</dt><dd>M3000, Noise Theory, Starlight MkIII, TremCoder MkII</dd></div>
+          <div><dt>Suhr</dt><dd>Discovery, Thornicus</dd></div>
+          <div><dt>Surge Synth Team</dt><dd>Surge XT</dd></div>
+          <div><dt>T-Rex</dt><dd>Binson Stereophonica</dd></div>
+          <div><dt>TC Helicon</dt><dd>VoiceLive 2</dd></div>
+          <div><dt>Terratec</dt><dd>Producer Sine Warp 9</dd></div>
+          <div><dt>Toontrack</dt><dd>Superior Drummer 2</dd></div>
+          <div><dt>Universal Audio</dt><dd>Moog Minimoog, Ravel Grand Piano, Waterfall B3 Organ</dd></div>
+          <div><dt>VONGON</dt><dd>Paragraphs II, Rosetones, SolarFaze</dd></div>
+          <div><dt>Waldorf</dt><dd>Attack, MiniWorks 4-Pole, X-Pole</dd></div>
+          <div><dt>Walrus Audio</dt><dd>Canvas Rehearsal, Fable MkII, Lore MkII, MAKO ACS1, MAKO ACS1 MkII, MAKO D1, MAKO D1 MkII, MAKO M1 MkII, MAKO R1, MAKO R1 MkII, Meraki, Qi Etherealizer, Xero</dd></div>
+          <div><dt>Westminster Effects</dt><dd>2716 Seth Morrison Deluxe Distortion, 2716 Seth Morrison Distortion, Wycliffe</dd></div>
+          <div><dt>XLN Audio</dt><dd>Addictive Drums 2</dd></div>
+          <div><dt>Yamaha</dt><dd>01V, 01V96, 01V96i, 02R, 02R96, 03D, AW2816, AW4416, DM1000, DM2000, LS9, M7CL, PM5D, ProMix 01</dd></div>
+          <div><dt>Yoshimi</dt><dd>Yoshimi</dd></div>
+          <div><dt>Zeppelin Design Labs</dt><dd>Quaverato</dd></div>
+          <div><dt>Zoom</dt><dd>NEURIG</dd></div>
+          <div><dt>ZynAddSubFX</dt><dd>ZynAddSubFX</dd></div>
+          <!-- guides:end -->
+        </dl>
+      </details>
+    </div>
+  </section>
 
-      <div class="dl">
-        <div class="dl-main">
-          <h2 style="font-size:32px"><span data-l="fr">Bêta 1.3</span><span data-l="en">Beta 1.3</span></h2>
-          <p class="ver" data-beta-wait><span data-l="fr">Pas encore téléchargeable. Le lien apparaîtra ici.</span><span data-l="en">Not available to download yet. The link will appear here.</span></p>
-          <p class="ver" data-beta-ready hidden><b data-beta="version"></b> · Windows 10 / 11 · <span data-beta="size"></span></p>
-          <a class="btn primary big" data-beta-ready data-beta-dl href="https://github.com/BeaverTone/captain-studio/releases" hidden><svg class="ic"><use href="#i-down"/></svg><span data-l="fr">Télécharger la bêta</span><span data-l="en">Download the beta</span></a>
-          <a class="btn big" data-l="fr" href="https://github.com/BeaverTone/captain-studio/issues/new?title=B%C3%AAta%20%3A%20&amp;body=Mod%C3%A8le%20de%20p%C3%A9dale%20%28Lite%208%2C%20Mini%206%2C%20Nano%204%2C%20STD%29%20%3A%0A%0ALigne%20%C2%AB%20Mod%C3%A8le%20%C2%BB%20dans%20l%E2%80%99app%20%28espace%20P%C3%A9dale%29%20%3A%0A%0ACe%20qui%20marche%20%3A%0A%0ACe%20qui%20ne%20marche%20pas%20%3A%0A%0APhoto%20de%20la%20p%C3%A9dale%20%3A%0A" target="_blank" rel="noopener">Laisser un commentaire sur GitHub</a>
-          <a class="btn big" data-l="en" href="https://github.com/BeaverTone/captain-studio/issues/new?title=Beta%3A%20&amp;body=Pedal%20model%20%28Lite%208%2C%20Mini%206%2C%20Nano%204%2C%20STD%29%3A%0A%0A%E2%80%9CModel%E2%80%9D%20line%20in%20the%20app%20%28Pedal%20workspace%29%3A%0A%0AWhat%20works%3A%0A%0AWhat%20does%20not%20work%3A%0A%0APhoto%20of%20the%20pedal%3A%0A" target="_blank" rel="noopener">Leave a comment on GitHub</a>
-          <small><span data-l="fr">Commentaires et bugs : <a href="https://github.com/BeaverTone/captain-studio/issues" target="_blank" rel="noopener">github.com/BeaverTone/captain-studio/issues</a>. Tout le monde peut lire les messages.</span><span data-l="en">Comments and bugs: <a href="https://github.com/BeaverTone/captain-studio/issues" target="_blank" rel="noopener">github.com/BeaverTone/captain-studio/issues</a>. Everyone can read the messages.</span></small>
-          <small><span data-l="fr">Tu veux jouer sans surprise avec ta STD ? Garde la <a href="./#telecharger">version stable</a>.</span><span data-l="en">Want to play your STD with no surprises? Keep the <a href="./#telecharger">stable version</a>.</span></small>
-        </div>
-        <div class="todo">
-          <h3><span data-l="fr">Ce qu’il faut vérifier</span><span data-l="en">What to check</span></h3>
-          <ul>
-            <li><b><span data-l="fr">Écran</span><span data-l="en">Screen</span></b><span data-l="fr">Il s’allume, à l’endroit.</span><span data-l="en">It turns on, the right way up.</span></li>
-            <li><b>Switches</b><span data-l="fr">Chacun envoie sa commande dans le Moniteur MIDI.</span><span data-l="en">Each one sends its command in the MIDI monitor.</span></li>
-            <li><b><span data-l="fr">LED</span><span data-l="en">LEDs</span></b><span data-l="fr">3 couleurs sur un switch : même ordre que dans l’app, en haut et en bas.</span><span data-l="en">3 colours on one switch: same order as in the app, top and bottom rows.</span></li>
-            <li><b>Pages</b><span data-l="fr">L’appui long change de page.</span><span data-l="en">A long press changes the page.</span></li>
-            <li><b>MIDI</b><span data-l="fr">Sortie par USB et par la prise MIDI OUT.</span><span data-l="en">Output over USB and through the MIDI OUT jack.</span></li>
-            <li><b>Lite 8</b><span data-l="fr">L’encodeur, son menu, EXP 1 et EXP 2.</span><span data-l="en">The encoder, its menu, EXP 1 and EXP 2.</span></li>
-            <li><b>Mini, Nano</b><span data-l="fr">Le menu : tiens B à l’allumage, puis 1 = monter, 2 = descendre, B = valider, A = retour.</span><span data-l="en">The menu: hold B at power-on, then 1 = up, 2 = down, B = confirm, A = back.</span></li>
-            <li><b><span data-l="fr">Charge</span><span data-l="en">Charging</span></b><span data-l="fr">Piles Ni-MH seulement : mets « Charge batterie » à ON, branche l’USB, et un « + » s’affiche à côté de la jauge. Reste à côté pendant l’essai.</span><span data-l="en">Ni-MH batteries only: set “Battery charging” to ON, plug in the USB, and a “+” appears next to the gauge. Stay nearby during the test.</span></li>
-            <li><b><span data-l="fr">Modèle</span><span data-l="en">Model</span></b><span data-l="fr">La ligne « Modèle » de l’espace Pédale de l’app. C’est la plus utile : envoie-la même si tout marche.</span><span data-l="en">The “Model” line in the app’s Pedal workspace. It is the most useful one: send it even if everything works.</span></li>
-          </ul>
-        </div>
+  <!-- ============================================================ 2.4G wireless: beta -->
+  <section id="sans-fil">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span class="beta-tag"><span data-l="fr">Bêta</span><span data-l="en">Beta</span></span> <span data-l="fr">Sans-fil 2.4G</span><span data-l="en">2.4G wireless</span></p>
+        <h2>
+          <span data-l="fr">Le sans-fil revient, <em>en bêta.</em></span>
+          <span data-l="en">Wireless is back, <em>in beta.</em></span>
+        </h2>
+        <p>
+          <span data-l="fr">Pour les deux MIDI Captain 10 qui ont une radio : la grise (Gold) et la bleue (Blue). Tout ce qui sort par la prise MIDI OUT part aussi vers un récepteur MIDI MATE réglé sur le même numéro.</span>
+          <span data-l="en">For the two MIDI Captain 10 models that have a radio: the grey one (Gold) and the blue one (Blue). Everything sent on the MIDI OUT jack also goes to a MIDI MATE receiver set to the same number.</span>
+        </p>
       </div>
+      <figure class="wlshot">
+        <img data-l="fr" src="img/beta/wireless-fr.webp" width="1440" height="378" loading="lazy" alt="La carte Sans-fil 2.4G de Captain Studio, marquée Bêta : marche ou arrêt, numéro et puissance">
+        <img data-l="en" src="img/beta/wireless-en.webp" width="1440" height="378" loading="lazy" alt="The 2.4G wireless card in Captain Studio, marked Beta: on or off, number and power">
+      </figure>
       <div class="note">
         <svg class="ic"><use href="#i-shield"/></svg>
         <div>
-          <span data-l="fr"><b>À tes propres risques.</b> Un firmware non officiel peut rendre la pédale inutilisable et annuler sa garantie. Écran noir, LED fausses ou switch muet : débranche la pédale, puis reviens au firmware d’origine depuis la page Firmware de l’app. N’utilise pas la bêta en concert.</span>
-          <span data-l="en"><b>At your own risk.</b> Unofficial firmware may make the pedal unusable and void its warranty. Black screen, wrong LEDs or a dead switch: unplug the pedal, then go back to the original firmware from the app’s Firmware page. Do not use the beta on stage.</span>
+          <span data-l="fr"><b>Bêta : jamais essayé sur une vraie pédale.</b> Le sans-fil a été vérifié sur ordinateur seulement, on n’a ni la grise ni la bleue. Il est désactivé sur les nouvelles pages. Garde un câble MIDI, et ne compte pas dessus en concert. Tu as une de ces pédales et un MIDI MATE ? <a href="#testeurs">On a besoin de toi</a>.</span>
+          <span data-l="en"><b>Beta: never tried on a real pedal.</b> Wireless was checked on a computer only; we own neither the grey nor the blue one. It is off on new pages. Keep a MIDI cable, and do not rely on it on stage. Do you have one of these pedals and a MIDI MATE? <a href="#testeurs">We need you</a>.</span>
         </div>
       </div>
+      <p class="after-note"><span data-l="fr">La STD noire, la Lite 8, la Mini 6 et la Nano 4 n’ont pas ces réglages : l’app les cache.</span><span data-l="en">The black STD, the Lite 8, the Mini 6 and the Nano 4 do not have these settings: the app hides them.</span></p>
     </div>
   </section>
 
   <!-- ============================================================ what's new -->
-  <section id="nouveautes">
+  <section id="nouveautes" class="band">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker"><span data-l="fr">Nouveautés</span><span data-l="en">What’s new</span></p>
+        <p class="kicker"><span data-l="fr">Écrans de scène</span><span data-l="en">Stage screens</span></p>
         <h2>
-          <span data-l="fr">15 écrans faits <em>pour la scène.</em></span>
-          <span data-l="en">15 screens made <em>for the stage.</em></span>
+          <span data-l="fr">30 écrans faits <em>pour la scène.</em></span>
+          <span data-l="en">30 screens made <em>for the stage.</em></span>
         </h2>
         <p>
-          <span data-l="fr">Fond noir, textes énormes, couleurs franches : lisibles debout, dans le noir. Choisis-en un, écris ton texte et programme les switches pour ton appareil. Tu peux aussi l’appliquer à une page existante.</span>
-          <span data-l="en">Black background, huge text, bold colours: readable standing up, in the dark. Pick one, type your text and program the switches for your gear. You can also apply it to an existing page.</span>
+          <span data-l="fr">Fond noir, gros textes, couleurs franches : lisibles debout, dans le noir. Choisis-en un, écris ton texte et programme les switches pour ton appareil. Tu peux aussi l’appliquer à une page existante.</span>
+          <span data-l="en">Black background, big text, bold colours: readable standing up, in the dark. Pick one, type your text and program the switches for your gear. You can also apply it to an existing page.</span>
         </p>
       </div>
+      <h3 class="screens-t"><span data-l="fr">15 écrans photo</span><span data-l="en">15 photo screens</span></h3>
+      <div class="screens">
+        <figure><img src="img/beta/photo-01.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Acoustique</span><span data-l="en">Acoustic</span></figcaption></figure>
+        <figure><img src="img/beta/photo-02.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Électrique sunburst</span><span data-l="en">Sunburst electric</span></figcaption></figure>
+        <figure><img src="img/beta/photo-03.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Électrique bleue</span><span data-l="en">Blue electric</span></figcaption></figure>
+        <figure><img src="img/beta/photo-04.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Basse</span><span data-l="en">Bass</span></figcaption></figure>
+        <figure><img src="img/beta/photo-05.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Ampli à lampes</span><span data-l="en">Tube amp</span></figcaption></figure>
+        <figure><img src="img/beta/photo-06.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Vinyle</span><span data-l="en">Vinyl</span></figcaption></figure>
+        <figure><img src="img/beta/photo-07.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Concert</span><span data-l="en">Concert</span></figcaption></figure>
+        <figure><img src="img/beta/photo-08.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Fumée</span><span data-l="en">Smoke</span></figcaption></figure>
+        <figure><img src="img/beta/photo-09.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Aurore boréale</span><span data-l="en">Northern lights</span></figcaption></figure>
+        <figure><img src="img/beta/photo-10.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Orage</span><span data-l="en">Storm</span></figcaption></figure>
+        <figure><img src="img/beta/photo-11.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Nébuleuse</span><span data-l="en">Nebula</span></figcaption></figure>
+        <figure><img src="img/beta/photo-12.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Éclipse</span><span data-l="en">Eclipse</span></figcaption></figure>
+        <figure><img src="img/beta/photo-13.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Ville de nuit</span><span data-l="en">City at night</span></figcaption></figure>
+        <figure><img src="img/beta/photo-14.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Route de nuit</span><span data-l="en">Night road</span></figcaption></figure>
+        <figure><img src="img/beta/photo-15.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Marbre et or</span><span data-l="en">Marble and gold</span></figcaption></figure>
+      </div>
+      <h3 class="screens-t"><span data-l="fr">15 écrans dessinés</span><span data-l="en">15 drawn screens</span></h3>
       <div class="screens">
         <figure><img src="img/beta/layout-01.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Terre</span><span data-l="en">Earth</span></figcaption></figure>
         <figure><img src="img/beta/layout-02.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Coucher de soleil</span><span data-l="en">Sunset</span></figcaption></figure>
@@ -287,32 +389,197 @@
         <figure><img src="img/beta/layout-14.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Contraste maximum</span><span data-l="en">Maximum contrast</span></figcaption></figure>
         <figure><img src="img/beta/layout-15.webp" width="480" height="480" loading="lazy" alt=""><figcaption><span data-l="fr">Expression</span><span data-l="en">Expression</span></figcaption></figure>
       </div>
+    </div>
+  </section>
 
-      <div class="figures" style="margin-top:72px">
-        <div><b data-l="fr">1 097</b><b data-l="en">1,097</b><span data-l="fr">appareils avec leur guide MIDI, en comptant la base libre MIDI Guide de GitHub (820 avant)</span><span data-l="en">devices with their MIDI guide, counting the free MIDI Guide database on GitHub (820 before)</span></div>
-        <div><b>642</b><span data-l="fr">de ces guides sont inclus dans l’app, sans téléchargement (365 avant)</span><span data-l="en">of these guides are included in the app, no download needed (365 before)</span></div>
-        <div><b data-l="fr">49 000</b><b data-l="en">49,000</b><span data-l="fr">paramètres environ dans les guides inclus (12 000 avant)</span><span data-l="en">parameters or so in the included guides (12,000 before)</span></div>
-        <div><b>238</b><span data-l="fr">marques en tout (160 avant)</span><span data-l="en">brands in all (160 before)</span></div>
+  <!-- ============================================================ also new -->
+  <section id="aussi">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span data-l="fr">Aussi dans cette bêta</span><span data-l="en">Also in this beta</span></p>
+        <h2>
+          <span data-l="fr">Plus rapide, <em>plus simple.</em></span>
+          <span data-l="en">Faster, <em>simpler.</em></span>
+        </h2>
+      </div>
+      <dl class="brands news">
+        <div><dt><span data-l="fr">Un seul fond pour toutes les pages</span><span data-l="en">One background for all pages</span></dt><dd><span data-l="fr">Une case à cocher, et la pédale garde la même image à l’écran : elle change de page plus vite.</span><span data-l="en">Tick one box and the pedal keeps the same picture on screen: it changes pages faster.</span></dd></div>
+        <div><dt><span data-l="fr">Touches multimédia et souris</span><span data-l="en">Media keys and mouse</span></dt><dd><span data-l="fr">Volume, muet, lecture, piste suivante, clic de souris : un switch peut maintenant les envoyer à l’ordinateur en Studio mode.</span><span data-l="en">Volume, mute, play, next track, mouse click: in Studio mode, a switch can now send them to the computer.</span></dd></div>
+        <div><dt><span data-l="fr">Chaque modèle a ses réglages</span><span data-l="en">Each model has its own settings</span></dt><dd><span data-l="fr">Choisis ta pédale : l’app affiche ses switches, et seulement les options qu’elle a.</span><span data-l="en">Pick your pedal: the app shows its switches, and only the options it has.</span></dd></div>
+        <div><dt><span data-l="fr">Un menu plus simple</span><span data-l="en">A simpler menu</span></dt><dd><span data-l="fr">Éditeur de pages, Bibliothèque de pages, et une seule page Pédale &amp; firmware pour tout ce qui touche la pédale.</span><span data-l="en">Page editor, Page library, and a single Pedal &amp; Firmware page for everything about the pedal.</span></dd></div>
+        <div><dt><span data-l="fr">Studio mode en un clic</span><span data-l="en">Studio mode in one click</span></dt><dd><span data-l="fr">L’app met la pédale en mode flash, trouve son lecteur et installe tout elle-même : aucun dossier à chercher.</span><span data-l="en">The app puts the pedal in flash mode, finds its drive and installs everything by itself: no folder to look for.</span></dd></div>
+        <div><dt><span data-l="fr">Rien ne se perd en fermant</span><span data-l="en">Nothing lost when you close</span></dt><dd><span data-l="fr">Ton dernier changement est gardé, même si tu fermes l’app tout de suite.</span><span data-l="en">Your last change is kept, even if you close the app right away.</span></dd></div>
+        <div><dt><span data-l="fr">Plus de 20 bugs corrigés</span><span data-l="en">More than 20 bugs fixed</span></dt><dd><span data-l="fr">L’app a été vérifiée en profondeur avant cette bêta : lecture des pages, envoi à la pédale, recherche, aperçus d’images, importation de fichiers.</span><span data-l="en">The app went through an in-depth check before this beta: reading pages, sending to the pedal, search, picture previews, file import.</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================================================ Lite, Mini, Nano: testers wanted -->
+  <section id="pedales" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span data-l="fr">Autres modèles</span><span data-l="en">Other models</span></p>
+        <h2>
+          <span data-l="fr">Cinq pédales de plus, <em>pas encore testées.</em></span>
+          <span data-l="en">Five more pedals, <em>not tested yet.</em></span>
+        </h2>
+        <p>
+          <span data-l="fr">La bêta ouvre aussi Captain Studio aux MIDI Captain Gold (grise), Blue (bleue), Lite 8, Mini 6 et Nano 4. Leur support a été vérifié sur ordinateur seulement : on n’a aucune de ces cinq pédales. Tout peut bien marcher, ou pas : seul un essai sur une vraie pédale le dira.</span>
+          <span data-l="en">The beta also opens Captain Studio to the MIDI Captain Gold (grey), Blue, Lite 8, Mini 6 and Nano 4. Their support was checked on a computer only: we do not own any of these five pedals. It may all work, or not: only a try on a real pedal will tell.</span>
+        </p>
       </div>
 
-      <div class="news">
-        <article>
-          <h3><span data-l="fr">Consoles, lumières et logiciels</span><span data-l="en">Mixers, lights and software</span></h3>
-          <p><span data-l="fr">La Base MIDI s’ouvre aux consoles de mixage, aux contrôleurs de lumière et aux logiciels de scène. Elle connaît aussi leurs notes : tu choisis « Snare » dans une liste, pas un numéro. Dans la Map, 18 icônes montrent le type de chaque appareil.</span><span data-l="en">The MIDI database now covers mixing consoles, lighting controllers and stage software. It knows their notes too: pick “Snare” from a list, not a number. In the Map, 18 icons show the type of each device.</span></p>
-        </article>
-        <article>
-          <h3><span data-l="fr">Commandes NRPN</span><span data-l="en">NRPN commands</span></h3>
-          <p><span data-l="fr">Pour les appareils qui en demandent, comme les consoles Allen &amp; Heath : un switch ou une pédale d’expression peut envoyer un NRPN. La pédale d’expression demande le firmware Studio 0.9.9, fourni avec la bêta.</span><span data-l="en">For gear that needs them, such as Allen &amp; Heath consoles: a switch or an expression pedal can send an NRPN. The expression pedal needs Studio firmware 0.9.9, included in the beta.</span></p>
-        </article>
-        <article>
-          <h3><span data-l="fr">Une batterie sous le pied</span><span data-l="en">Drums under your foot</span></h3>
-          <p><span data-l="fr">Une page prête pour Steven Slate SSD Sampler 5 : grosse caisse, caisse claire, charley, toms et cymbales, une note par switch. Pensée pour la STD, essayée dans REAPER.</span><span data-l="en">A ready-made page for Steven Slate SSD Sampler 5: kick, snare, hi-hat, toms and cymbals, one note per switch. Made for the STD, tried in REAPER.</span></p>
-        </article>
-        <article>
-          <h3><span data-l="fr">Corrections</span><span data-l="en">Fixes</span></h3>
-          <p><span data-l="fr">Une série de corrections dans l’éditeur et le firmware : envoi des pages, SysEx longs, annulation, menu de la pédale.</span><span data-l="en">A round of fixes in the editor and the firmware: sending pages, long SysEx, undo, on-pedal menu.</span></p>
-        </article>
+      <div class="note">
+        <svg class="ic"><use href="#i-shield"/></svg>
+        <div>
+          <span data-l="fr"><b>Choisis toujours le bon modèle.</b> Compte les switches : 8 = Lite, 6 = Mini, 4 = Nano. Avec 10, c’est la couleur : noire = STD, grise = Gold, bleue = Blue. Installer le firmware d’un autre modèle peut endommager la pédale.</span>
+          <span data-l="en"><b>Always pick the right model.</b> Count the switches: 8 = Lite, 6 = Mini, 4 = Nano. With 10, look at the colour: black = STD, grey = Gold, blue = Blue. Installing another model’s firmware may damage the pedal.</span>
+        </div>
       </div>
+      <div class="note">
+        <svg class="ic"><use href="#i-shield"/></svg>
+        <div>
+          <span data-l="fr"><b>Ne charge jamais des piles alcalines.</b> La charge est désactivée par défaut, et elle n’a jamais été essayée sur ces cinq modèles. Active-la seulement avec des piles AA rechargeables Ni-MH.</span>
+          <span data-l="en"><b>Never charge alkaline batteries.</b> Charging is off by default, and it has never been tried on these five models. Turn it on only with rechargeable Ni-MH AA batteries.</span>
+        </div>
+      </div>
+
+      <div class="fwdiff tests">
+        <h3><span data-l="fr">Ce qui est testé, et ce qui ne l’est pas</span><span data-l="en">What is tested, and what is not</span></h3>
+        <div class="fwdiff-scroll">
+        <table>
+          <thead><tr><th scope="col"><span data-l="fr">Pédale</span><span data-l="en">Pedal</span></th><th scope="col"><span data-l="fr">Sur ordinateur</span><span data-l="en">On a computer</span></th><th scope="col"><span data-l="fr">Sur une vraie pédale</span><span data-l="en">On a real pedal</span></th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">STD (10 switches)</th>
+              <td><span data-l="fr">Testée</span><span data-l="en">Tested</span></td>
+              <td class="ok"><svg class="ic"><use href="#i-check"/></svg><span data-l="fr">Démarrage, pages, édition live et réinstallation testés avec le firmware 0.9.11 de cette bêta. Switches, MIDI USB et retour au firmware d’origine testés avec le 0.9.10. Restent à vérifier : les pédales d’expression, le menu de la pédale et les prises MIDI DIN.</span><span data-l="en">Start-up, pages, live editing and reinstalling tested with this beta’s firmware 0.9.11. Switches, USB MIDI and going back to the original firmware tested with 0.9.10. Still to check: expression pedals, on-pedal menu and DIN MIDI jacks.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-l="fr">Gold (grise), 10 switches</span><span data-l="en">Gold (grey), 10 switches</span></th>
+              <td><span data-l="fr">Testée</span><span data-l="en">Tested</span></td>
+              <td class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Aucun test. Testeurs requis.</span><span data-l="en">No test at all. Testers needed.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-l="fr">Blue (bleue), 10 switches</span><span data-l="en">Blue, 10 switches</span></th>
+              <td><span data-l="fr">Testée</span><span data-l="en">Tested</span></td>
+              <td class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Aucun test. Testeurs requis.</span><span data-l="en">No test at all. Testers needed.</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Lite 8</th>
+              <td><span data-l="fr">Testée</span><span data-l="en">Tested</span></td>
+              <td class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Aucun test. Testeurs requis.</span><span data-l="en">No test at all. Testers needed.</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Mini 6</th>
+              <td><span data-l="fr">Testée</span><span data-l="en">Tested</span></td>
+              <td class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Aucun test. Testeurs requis.</span><span data-l="en">No test at all. Testers needed.</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Nano 4</th>
+              <td><span data-l="fr">Testée</span><span data-l="en">Tested</span></td>
+              <td class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Aucun test. Testeurs requis.</span><span data-l="en">No test at all. Testers needed.</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span data-l="fr">Sans-fil 2.4G (bêta)</span><span data-l="en">2.4G wireless (beta)</span></th>
+              <td><span data-l="fr">Testé sur un simulateur</span><span data-l="en">Tested on a simulator</span></td>
+              <td class="no"><svg class="ic"><use href="#i-minus"/></svg><span data-l="fr">Aucun test. Il faut une Gold ou une Blue, et un MIDI MATE.</span><span data-l="en">No test at all. A Gold or a Blue and a MIDI MATE are needed.</span></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ beta testers -->
+  <section id="testeurs">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker"><span data-l="fr">Bêta-testeurs</span><span data-l="en">Beta testers</span></p>
+        <h2>
+          <span data-l="fr">Tu as une Gold, une Blue, une Lite, une Mini ou une Nano ? <em>On a besoin de toi.</em></span>
+          <span data-l="en">Own a Gold, a Blue, a Lite, a Mini or a Nano? <em>We need you.</em></span>
+        </h2>
+        <p>
+          <span data-l="fr">Un seul essai complet par modèle nous apprend déjà l’essentiel. Même « tout marche » est un résultat utile.</span>
+          <span data-l="en">Even one full try per model tells us most of what we need. Even “everything works” is a useful result.</span>
+        </p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3><span data-l="fr">Écris-nous</span><span data-l="en">Get in touch</span></h3><p><span data-l="fr">Dans les <a href="#commentaires">commentaires</a>, plus bas, avec ton modèle de pédale.</span><span data-l="en">In the <a href="#commentaires">comments</a> below, with your pedal model.</span></p></div>
+        <div class="step"><h3><span data-l="fr">Protège ta pédale</span><span data-l="en">Protect your pedal</span></h3><p><span data-l="fr">Télécharge le firmware d’origine de <b>ton</b> modèle chez <a href="https://paintaudio.com/pages/surports" target="_blank" rel="noopener">Paint Audio</a>. Allume ensuite la pédale en tenant le switch 1, et copie tout son lecteur USB sur ton ordinateur.</span><span data-l="en">Download the original firmware for <b>your</b> model from <a href="https://paintaudio.com/pages/surports" target="_blank" rel="noopener">Paint Audio</a>. Then power the pedal on while holding switch 1, and copy its whole USB drive to your computer.</span></p></div>
+        <div class="step"><h3><span data-l="fr">Essaie</span><span data-l="en">Try it</span></h3><p><span data-l="fr"><a href="#telecharger-beta">Télécharge la bêta</a>, choisis ton modèle dans l’app, installe Studio mode, puis suis la liste ci-dessous.</span><span data-l="en"><a href="#telecharger-beta">Download the beta</a>, pick your model in the app, install Studio mode, then follow the list below.</span></p></div>
+        <div class="step"><h3><span data-l="fr">Raconte</span><span data-l="en">Report</span></h3><p><span data-l="fr">Dis dans les <a href="#commentaires">commentaires</a> ce qui marche et ce qui ne marche pas.</span><span data-l="en">Say in the <a href="#commentaires">comments</a> what works and what does not.</span></p></div>
+      </div>
+
+      <div class="dl" id="telecharger-beta">
+        <div class="dl-main">
+          <h2 style="font-size:32px"><span data-l="fr">Bêta 1.3</span><span data-l="en">Beta 1.3</span></h2>
+          <p class="ver"><b data-beta="version">1.3.0-beta.1</b> · Windows 10 / 11 · <span data-beta="size"><span data-l="fr">166 Mo</span><span data-l="en">166 MB</span></span></p>
+          <a class="btn primary big" data-beta-dl href="https://github.com/BeaverTone/captain-studio/releases/download/v1.3.0-beta.1/CaptainStudio-1.3.0-beta.1-win64.zip"><svg class="ic"><use href="#i-down"/></svg><span data-l="fr">Télécharger la bêta</span><span data-l="en">Download the beta</span></a>
+          <a class="btn big" href="#commentaires"><span data-l="fr">Laisser un commentaire</span><span data-l="en">Leave a comment</span></a>
+          <small><span data-l="fr">Tu veux jouer sans surprise avec ta STD ? Garde la <a href="./#telecharger">version stable</a>.</span><span data-l="en">Want to play your STD with no surprises? Keep the <a href="./#telecharger">stable version</a>.</span></small>
+        </div>
+        <div class="todo">
+          <h3><span data-l="fr">Ce qu’il faut vérifier</span><span data-l="en">What to check</span></h3>
+          <ul>
+            <li><b><span data-l="fr">Écran</span><span data-l="en">Screen</span></b><span data-l="fr">Il s’allume, à l’endroit.</span><span data-l="en">It turns on, the right way up.</span></li>
+            <li><b>Switches</b><span data-l="fr">Chacun envoie sa commande dans le Moniteur MIDI.</span><span data-l="en">Each one sends its command in the MIDI monitor.</span></li>
+            <li><b><span data-l="fr">LED</span><span data-l="en">LEDs</span></b><span data-l="fr">3 couleurs sur un switch : même ordre que dans l’app, en haut et en bas.</span><span data-l="en">3 colours on one switch: same order as in the app, top and bottom rows.</span></li>
+            <li><b>Pages</b><span data-l="fr">L’appui long change de page.</span><span data-l="en">A long press changes the page.</span></li>
+            <li><b>MIDI</b><span data-l="fr">Sortie par USB et par la prise MIDI OUT.</span><span data-l="en">Output over USB and through the MIDI OUT jack.</span></li>
+            <li><b>Lite 8</b><span data-l="fr">L’encodeur, son menu, EXP 1 et EXP 2.</span><span data-l="en">The encoder, its menu, EXP 1 and EXP 2.</span></li>
+            <li><b>Gold, Blue</b><span data-l="fr">Le sans-fil (bêta) : l’appareil branché sur le MIDI MATE réagit, même après plusieurs changements de page.</span><span data-l="en">Wireless (beta): the device plugged into the MIDI MATE responds, even after several page changes.</span></li>
+            <li><b>Mini, Nano</b><span data-l="fr">Le menu : tiens B à l’allumage, puis 1 = monter, 2 = descendre, B = valider, A = retour.</span><span data-l="en">The menu: hold B at power-on, then 1 = up, 2 = down, B = confirm, A = back.</span></li>
+            <li><b><span data-l="fr">Charge</span><span data-l="en">Charging</span></b><span data-l="fr">Piles Ni-MH seulement : mets « Charge batterie » à ON, branche l’USB, et un « + » s’affiche à côté de la jauge. Reste à côté pendant l’essai.</span><span data-l="en">Ni-MH batteries only: set “Battery charging” to ON, plug in the USB, and a “+” appears next to the gauge. Stay nearby during the test.</span></li>
+            <li><b><span data-l="fr">Modèle</span><span data-l="en">Model</span></b><span data-l="fr">La ligne « Modèle » de la page Pédale &amp; firmware de l’app. C’est la plus utile : copie-la dans ton commentaire, même si tout marche.</span><span data-l="en">The “Model” line on the app’s Pedal &amp; Firmware page. It is the most useful one: copy it into your comment, even if everything works.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <svg class="ic"><use href="#i-shield"/></svg>
+        <div>
+          <span data-l="fr"><b>À tes propres risques.</b> Un firmware non officiel peut rendre la pédale inutilisable et annuler sa garantie. Écran noir, LED fausses ou switch muet : débranche la pédale, puis reviens au firmware d’origine depuis la page Pédale &amp; firmware de l’app. N’utilise pas la bêta en concert.</span>
+          <span data-l="en"><b>At your own risk.</b> Unofficial firmware may make the pedal unusable and void its warranty. Black screen, wrong LEDs or a dead switch: unplug the pedal, then go back to the original firmware from the app’s Pedal &amp; Firmware page. Do not use the beta on stage.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ comments (sent by js/site.js, COMMENT_KEY) -->
+  <section id="commentaires" class="band">
+    <div class="wrap comment-grid">
+      <div class="sec-head">
+        <p class="kicker"><span data-l="fr">Commentaires</span><span data-l="en">Comments</span></p>
+        <h2>
+          <span data-l="fr">Dis-nous <em>ce que tu en penses.</em></span>
+          <span data-l="en">Tell us <em>what you think.</em></span>
+        </h2>
+        <p>
+          <span data-l="fr">Un bug, une idée, un essai réussi : raconte.</span>
+          <span data-l="en">A bug, an idea, a test that worked: tell us.</span>
+        </p>
+      </div>
+      <!-- shown while the form has no key (COMMENT_KEY in js/site.js) -->
+      <div class="comment" data-comment-wait>
+        <p style="margin:0"><span data-l="fr">Écris sur GitHub, avec ton modèle de pédale : ce qui marche, ce qui ne marche pas, et une photo si ça aide. Il faut un compte GitHub, gratuit. Tout le monde peut lire les messages.</span><span data-l="en">Write on GitHub, with your pedal model: what works, what does not, and a photo if it helps. It takes a free GitHub account. Everyone can read the messages.</span></p>
+        <div class="comment-foot"><a class="btn primary big" href="https://github.com/BeaverTone/captain-studio/issues" target="_blank" rel="noopener"><span data-l="fr">Laisser un commentaire sur GitHub</span><span data-l="en">Leave a comment on GitHub</span></a></div>
+        <small><span data-l="fr">Un formulaire sans compte arrive bientôt sur cette page.</span><span data-l="en">A form that needs no account is coming to this page soon.</span></small>
+      </div>
+      <form class="comment" data-comment novalidate hidden>
+        <div class="comment-row">
+          <label><span data-l="fr">Nom ou pseudo</span><span data-l="en">Name or nickname</span><input type="text" name="name" maxlength="60" autocomplete="nickname" required></label>
+          <label><span><span data-l="fr">Ta pédale</span><span data-l="en">Your pedal</span> <i><span data-l="fr">(facultatif)</span><span data-l="en">(optional)</span></i></span><select name="pedal"><option value="">–</option><option value="STD">STD (10)</option><option value="Gold">Gold (10)</option><option value="Blue">Blue (10)</option><option value="Lite 8">Lite 8</option><option value="Mini 6">Mini 6</option><option value="Nano 4">Nano 4</option></select></label>
+        </div>
+        <label><span data-l="fr">Commentaire</span><span data-l="en">Comment</span><textarea name="message" rows="7" maxlength="4000" required></textarea></label>
+        <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="comment-foot">
+          <button class="btn primary big" type="submit"><span data-l="fr">Envoyer</span><span data-l="en">Send</span></button>
+          <p class="comment-msg" role="status" aria-live="polite" data-comment-msg></p>
+        </div>
+        <small><span data-l="fr">Ton message est envoyé à l’auteur par le service <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>. Il n’est pas affiché sur le site. Tu veux une réponse ? Ajoute un moyen de te joindre.</span><span data-l="en">Your message is sent to the author through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>. It is not shown on the site. Want an answer? Add a way to reach you.</span></small>
+      </form>
     </div>
   </section>
 
@@ -322,8 +589,8 @@
   <div class="wrap cols">
     <div>
       <p><b><span data-l="fr">Projet indépendant.</span><span data-l="en">Independent project.</span></b>
-        <span data-l="fr">Captain Studio n’est ni produit, ni approuvé, ni soutenu par Paint Audio. « MIDI Captain » et « Paint Audio » sont des marques de leurs propriétaires respectifs, citées seulement pour indiquer le matériel compatible.</span>
-        <span data-l="en">Captain Studio is not made, endorsed or supported by Paint Audio. “MIDI Captain” and “Paint Audio” are trademarks of their respective owners, used only to say which hardware is supported.</span></p>
+        <span data-l="fr">Captain Studio n’est ni produit, ni approuvé, ni soutenu par Paint Audio. « MIDI Captain » et « Paint Audio » sont des marques de leurs propriétaires respectifs, citées seulement pour indiquer le matériel compatible. Zoom, NEURIG et les autres noms d’appareils appartiennent aussi à leurs propriétaires, sans lien avec Captain Studio.</span>
+        <span data-l="en">Captain Studio is not made, endorsed or supported by Paint Audio. “MIDI Captain” and “Paint Audio” are trademarks of their respective owners, used only to say which hardware is supported. Zoom, NEURIG and the other device names also belong to their owners, with no link to Captain Studio.</span></p>
       <p><b><span data-l="fr">À tes propres risques.</span><span data-l="en">At your own risk.</span></b>
         <span data-l="fr">Logiciel et firmware fournis « tels quels », sans garantie. Installer un firmware non officiel peut rendre la pédale inutilisable et annuler la garantie du fabricant.</span>
         <span data-l="en">Software and firmware are provided “as is”, without warranty. Installing unofficial firmware may make the pedal unusable and void the manufacturer’s warranty.</span></p>
@@ -334,13 +601,13 @@
       <a href="https://github.com/BeaverTone/captain-studio/releases"><span data-l="fr">Toutes les versions</span><span data-l="en">All releases</span></a>
       <a href="https://github.com/BeaverTone/captain-studio/blob/main/LICENSE.md"><span data-l="fr">Licence</span><span data-l="en">Licence</span></a>
       <a href="https://github.com/BeaverTone/captain-studio/blob/main/THIRD_PARTY_NOTICES.md"><span data-l="fr">Logiciels tiers</span><span data-l="en">Third-party notices</span></a>
-      <a href="https://github.com/BeaverTone/captain-studio/issues" target="_blank" rel="noopener"><span data-l="fr">Bugs et commentaires</span><span data-l="en">Bugs and comments</span></a>
+      <a href="#commentaires"><span data-l="fr">Bugs et commentaires</span><span data-l="en">Bugs and comments</span></a>
       <a href="https://github.com/BeaverTone/captain-studio">GitHub</a>
       <a href="https://ko-fi.com/beavertone" target="_blank" rel="noopener">Ko-fi</a>
     </nav>
   </div>
 </footer>
 
-<script src="js/site.js?v=2" defer></script>
+<script src="js/site.js?v=4" defer></script>
 </body>
 </html>

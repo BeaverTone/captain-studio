@@ -5,6 +5,9 @@
   // ---- Settings ----------------------------------------------------------
   const REPO = 'BeaverTone/captain-studio';
   const SUPPORT_URL = 'https://ko-fi.com/beavertone';   // Ko-fi page (the Support section links to it).
+  // Comments of the beta page: the public Web3Forms key made by the owner on web3forms.com (each comment goes to
+  // the owner's e-mail; the key is safe to show). Empty = the page shows the link to GitHub Issues instead of the form.
+  const COMMENT_KEY = '';
 
   const root = document.documentElement;
   const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
@@ -22,6 +25,7 @@
     document.title = root.dataset[lang === 'fr' ? 'titleFr' : 'titleEn'] || (lang === 'fr' ? 'Captain Studio · Éditeur live pour MIDI Captain STD' : 'Captain Studio · Live editor for the MIDI Captain STD');
     renderRelease();
     renderBeta();
+    renderComment();
     if (typeof renderDevices === 'function') renderDevices();
   }
   $$('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang, true)));
@@ -124,15 +128,13 @@
   }
 
   // ---- Beta page: newest pre-release that has an app file --------------------
-  // Until one is published, the page says the download is coming; then the button appears by itself.
+  // The page already holds the link of the version it was published with; this refreshes it for a newer one.
   let beta = null;
   function renderBeta() {
     if (!beta) return;
     $$('[data-beta="version"]').forEach((el) => { el.textContent = beta.version; });
     $$('[data-beta="size"]').forEach((el) => { el.textContent = mb(beta.size); });
     $$('[data-beta-dl]').forEach((a) => { a.href = beta.url; });
-    $$('[data-beta-ready]').forEach((el) => { el.hidden = false; });
-    $$('[data-beta-wait]').forEach((el) => { el.hidden = true; });
   }
   async function loadBeta() {
     if (!document.querySelector('[data-beta-dl]')) return;
@@ -143,7 +145,61 @@
         const app = r.prerelease && !r.draft && (r.assets || []).find((a) => kind(a.name) === 'app');
         if (app) { beta = { version: r.tag_name.replace(/^v/i, ''), size: app.size, url: app.browser_download_url }; renderBeta(); return; }
       }
-    } catch (e) { /* offline: the page keeps « coming soon » */ }
+    } catch (e) { /* offline: the page keeps its own link */ }
+  }
+
+  // ---- Comments (beta page) --------------------------------------------------
+  const form = document.querySelector('[data-comment]');
+  const SAY = {
+    soon: { fr: 'Les commentaires ouvrent bientôt.', en: 'Comments open soon.' },
+    name: { fr: 'Écris ton nom ou un pseudo.', en: 'Write your name or a nickname.' },
+    message: { fr: 'Écris ton commentaire.', en: 'Write your comment.' },
+    sending: { fr: 'Envoi en cours…', en: 'Sending…' },
+    sent: { fr: 'Merci ! Ton commentaire est envoyé.', en: 'Thank you! Your comment was sent.' },
+    busy: { fr: 'Trop d’envois en ce moment. Ton texte est encore là : réessaie plus tard.', en: 'Too many messages right now. Your text is still here: try again later.' },
+    failed: { fr: 'L’envoi n’a pas marché. Ton texte est encore là : vérifie ta connexion, puis réessaie.', en: 'It could not be sent. Your text is still here: check your connection, then try again.' },
+  };
+  let said = COMMENT_KEY ? null : 'soon', sending = false;
+  function renderComment() {
+    if (!form) return;
+    const out = form.querySelector('[data-comment-msg]');
+    out.textContent = said ? SAY[said][root.lang === 'fr' ? 'fr' : 'en'] : '';
+    out.className = `comment-msg${said === 'sent' ? ' ok' : ['name', 'message', 'busy', 'failed'].includes(said) ? ' bad' : ''}`;
+    for (const el of form.elements) el.disabled = !COMMENT_KEY || (sending && el.type === 'submit');
+  }
+  const say = (what) => { said = what; renderComment(); };
+  if (form && COMMENT_KEY) { form.hidden = false; $$('[data-comment-wait]').forEach((el) => { el.hidden = true; }); }
+  if (form) {
+    form.addEventListener('input', (e) => { e.target.removeAttribute('aria-invalid'); if (!sending && said) say(null); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!COMMENT_KEY || sending) return;
+      const f = form.elements, name = f.name.value.trim(), message = f.message.value.trim();
+      for (const [el, value] of [[f.name, name], [f.message, message]]) {
+        if (value) continue;
+        el.setAttribute('aria-invalid', 'true'); el.focus(); say(el.name); return;
+      }
+      if (f.website.value) { say('sent'); return; }          // a field people cannot see: only robots fill it
+      sending = true; say('sending');
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+      let result = 'failed';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST', signal: stop.signal,
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: COMMENT_KEY, subject: `Captain Studio beta: ${name}`, from_name: 'Captain Studio beta',
+            name, pedal: f.pedal.value || '-', message, language: root.lang, version: beta ? beta.version : '-',
+          }),
+        });
+        const body = await res.json().catch(() => ({}));
+        result = res.ok && body.success ? 'sent' : res.status === 429 ? 'busy' : 'failed';
+      } catch (err) { /* offline or too slow: the text stays in the form */ }
+      clearTimeout(timer);
+      sending = false;
+      if (result === 'sent') f.message.value = '';
+      say(result);
+    });
   }
 
   // ---- Device list (data/devices.json, made by tools/site_devices.mjs) ------
