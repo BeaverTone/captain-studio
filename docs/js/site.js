@@ -156,7 +156,7 @@
     const i = document.createElement('i');
     const lang = root.lang === 'fr' ? 'fr' : 'en';
     if (src === 3) { i.className = 'tg both'; i.textContent = '2 versions'; }
-    else if (src === 1) { i.className = 'tg b'; i.textContent = lang === 'fr' ? 'Intégré' : 'Built-in'; }
+    else if (src === 1) { i.className = 'tg b'; i.textContent = lang === 'fr' ? 'Inclus' : 'Included'; }
     else { i.className = 'tg g'; i.textContent = 'MIDI Guide'; }
     return i;
   };
