@@ -19,8 +19,9 @@
       if (!img.getAttribute('src').endsWith(src)) img.src = src;
     });
     $$('[data-alt-fr]').forEach((img) => { img.alt = img.dataset[lang === 'fr' ? 'altFr' : 'altEn']; });
-    document.title = lang === 'fr' ? 'Captain Studio · Éditeur live pour MIDI Captain STD' : 'Captain Studio · Live editor for the MIDI Captain STD';
+    document.title = root.dataset[lang === 'fr' ? 'titleFr' : 'titleEn'] || (lang === 'fr' ? 'Captain Studio · Éditeur live pour MIDI Captain STD' : 'Captain Studio · Live editor for the MIDI Captain STD');
     renderRelease();
+    renderBeta();
     if (typeof renderDevices === 'function') renderDevices();
   }
   $$('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang, true)));
@@ -122,6 +123,29 @@
     } catch (e) { /* offline: keep the Releases page links */ }
   }
 
+  // ---- Beta page: newest pre-release that has an app file --------------------
+  // Until one is published, the page says the download is coming; then the button appears by itself.
+  let beta = null;
+  function renderBeta() {
+    if (!beta) return;
+    $$('[data-beta="version"]').forEach((el) => { el.textContent = beta.version; });
+    $$('[data-beta="size"]').forEach((el) => { el.textContent = mb(beta.size); });
+    $$('[data-beta-dl]').forEach((a) => { a.href = beta.url; });
+    $$('[data-beta-ready]').forEach((el) => { el.hidden = false; });
+    $$('[data-beta-wait]').forEach((el) => { el.hidden = true; });
+  }
+  async function loadBeta() {
+    if (!document.querySelector('[data-beta-dl]')) return;
+    try {
+      const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=10`, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) return;
+      for (const r of await res.json()) {
+        const app = r.prerelease && !r.draft && (r.assets || []).find((a) => kind(a.name) === 'app');
+        if (app) { beta = { version: r.tag_name.replace(/^v/i, ''), size: app.size, url: app.browser_download_url }; renderBeta(); return; }
+      }
+    } catch (e) { /* offline: the page keeps « coming soon » */ }
+  }
+
   // ---- Device list (data/devices.json, made by tools/site_devices.mjs) ------
   // devices: [brandIndex, model, sources]; sources 1 = built in, 2 = MIDI Guide, 3 = both.
   const dev = { data: null, filter: 'all' };
@@ -196,4 +220,5 @@
 
   setLang(root.lang === 'fr' ? 'fr' : 'en', false);   // English unless the visitor chose French
   loadRelease();
+  loadBeta();
 })();

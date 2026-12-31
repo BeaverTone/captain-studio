@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://beavertone.github.io/captain-studio/">
 <meta property="og:image" content="https://beavertone.github.io/captain-studio/img/pedal-og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 <script>
   // Language before first paint: the visitor's saved choice (FR / EN buttons), else English.
   (function () { try { var l = localStorage.getItem('cs-lang'); document.documentElement.lang = l === 'fr' ? 'fr' : 'en'; } catch (e) {} })();
@@ -51,6 +51,7 @@
       <a href="#devices"><span data-l="fr">Appareils</span><span data-l="en">Devices</span></a>
       <a href="#demarrer"><span data-l="fr">Démarrer</span><span data-l="en">Get started</span></a>
       <a href="#faq">FAQ</a>
+      <a class="nav-beta" href="beta.html"><span data-l="fr">Bêta</span><span data-l="en">Beta</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Langue / Language">
       <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
@@ -64,6 +65,15 @@
 </header>
 
 <main id="top">
+
+  <!-- ============================================================ beta announcement -->
+  <a class="announce" href="beta.html">
+    <span class="wrap">
+      <span class="beta-tag"><span data-l="fr">Bêta</span><span data-l="en">Beta</span></span>
+      <span><span data-l="fr">Captain Studio 1.3 arrive avec les Lite 8, Mini 6 et Nano 4. Bêta-testeurs recherchés.</span><span data-l="en">Captain Studio 1.3 is coming, with the Lite 8, Mini 6 and Nano 4. Beta testers wanted.</span></span>
+      <b><span data-l="fr">Voir la bêta</span><span data-l="en">See the beta</span></b>
+    </span>
+  </a>
 
   <!-- ============================================================ hero -->
   <div class="hero">
@@ -106,6 +116,21 @@
       </div>
     </div>
   </div>
+
+  <!-- ============================================================ beta card -->
+  <section class="beta-sec">
+    <div class="wrap">
+      <div class="beta-card">
+        <div>
+          <span class="beta-tag"><span data-l="fr">Bêta 1.3</span><span data-l="en">Beta 1.3</span></span>
+          <h2><span data-l="fr">Tu as une Lite, une Mini ou une Nano ?</span><span data-l="en">Own a Lite, a Mini or a Nano?</span></h2>
+          <p><span data-l="fr">La prochaine version ajoute ces trois pédales, 15 écrans de scène et 642 appareils intégrés. Les nouvelles pédales <b>n’ont jamais été testées sur du vrai matériel</b> : on a besoin de bêta-testeurs avant de les sortir.</span><span data-l="en">The next version adds these three pedals, 15 stage screens and 642 built-in devices. The new pedals <b>have never been tested on real hardware</b>: we need beta testers before releasing them.</span></p>
+          <a class="btn primary" href="beta.html"><span data-l="fr">Découvrir la bêta</span><span data-l="en">Discover the beta</span></a>
+        </div>
+        <a class="beta-pic" href="beta.html" tabindex="-1" aria-hidden="true"><img src="img/beta/pedal-lite8.webp" width="987" height="417" loading="lazy" alt=""><img src="img/beta/pedal-mini6.webp" width="687" height="417" loading="lazy" alt=""><img src="img/beta/pedal-nano4.webp" width="542" height="417" loading="lazy" alt=""></a>
+      </div>
+    </div>
+  </section>
 
   <!-- ============================================================ figures + tour -->
   <section id="fonctions">
@@ -477,7 +502,7 @@
         <details>
           <summary><span data-l="fr">Quelle pédale est compatible ?</span><span data-l="en">Which pedal is supported?</span></summary>
           <div class="a">
-            <p><span data-l="fr">Le <b>MIDI Captain STD</b> (10 switches), avec le firmware officiel 10S FW 5.x. Les autres modèles (Mini, Nano, Duo, One, Blue…) ne sont pas pris en charge : n’y installe pas Studio mode.</span><span data-l="en">The <b>MIDI Captain STD</b> (10 switches), with the official 10S FW 5.x firmware. Other models (Mini, Nano, Duo, One, Blue…) are not supported: do not install Studio mode on them.</span></p>
+            <p><span data-l="fr">Le <b>MIDI Captain STD</b> (10 switches), avec le firmware officiel 10S FW 5.x. Les autres modèles (Mini, Nano, Duo, One, Blue…) ne sont pas pris en charge : n’y installe pas Studio mode. Les Lite 8, Mini 6 et Nano 4 arrivent en <a href="beta.html">bêta</a>.</span><span data-l="en">The <b>MIDI Captain STD</b> (10 switches), with the official 10S FW 5.x firmware. Other models (Mini, Nano, Duo, One, Blue…) are not supported: do not install Studio mode on them. The Lite 8, Mini 6 and Nano 4 are coming in <a href="beta.html">beta</a>.</span></p>
           </div>
         </details>
         <details>
@@ -550,6 +575,7 @@
       <p>© 2026 BeaverTone</p>
     </div>
     <nav aria-label="Liens">
+      <a href="beta.html"><span data-l="fr">Version bêta</span><span data-l="en">Beta version</span></a>
       <a href="https://github.com/BeaverTone/captain-studio/releases"><span data-l="fr">Toutes les versions</span><span data-l="en">All releases</span></a>
       <a href="https://github.com/BeaverTone/captain-studio/blob/main/LICENSE.md"><span data-l="fr">Licence</span><span data-l="en">Licence</span></a>
       <a href="https://github.com/BeaverTone/captain-studio/blob/main/THIRD_PARTY_NOTICES.md"><span data-l="fr">Logiciels tiers</span><span data-l="en">Third-party notices</span></a>
@@ -559,6 +585,6 @@
   </div>
 </footer>
 
-<script src="js/site.js" defer></script>
+<script src="js/site.js?v=2" defer></script>
 </body>
 </html>
